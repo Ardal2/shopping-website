@@ -1,0 +1,1631 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "Home Page";
+}
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<title>موبایل فروشی</title>
+<meta name="description" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="shortcut icon" type="image/png" href="~/Layout/img/favicon.png">
+<!-- all CSS hear -->
+<link rel="stylesheet" href="~/Layout/css/bootstrap.min.css">
+<link rel="stylesheet" href="~/Layout/css/font-awesome.min.css">
+<link rel="stylesheet" href="~/Layout/css/ionicons.min.css">
+<link rel="stylesheet" href="~/Layout/css/animate.css">
+<link rel="stylesheet" href="~/Layout/css/nice-select.css">
+<link rel="stylesheet" href="~/Layout/css/jquery-ui.css">
+<link rel="stylesheet" href="~/Layout/css/owl.carousel.min.css">
+<link rel="stylesheet" href="~/Layout/css/mainmenu.css">
+<link rel="stylesheet" href="~/Layout/css/style.css">
+<link rel="stylesheet" href="~/Layout/css/responsive.css">
+<script src="~/Layout/js/vendor/modernizr-2.8.3.min.js"></script>
+<div class="text-center">
+    <div class="wrapper home-3">
+        
+
+        <!-- slider-main-area start -->
+        <div class="slider-main-area pt-60 bg-gray">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="slider-active slier-3 owl-carousel">
+                            <!-- slider-wrapper start -->
+                            <div class="slider-wrapper" style="background-image:url(~/Layout/img/slider/home-3-01.jpg)">
+                                <div class="container">
+                                    <div class="row justify-content-end">
+                                        <div class="col-lg-11 col-md-11">
+                                            <div class="slider-text-info style-5 slider-text-animation">
+                                                <h1 class="title-1">انواع برند های هدفون</h1>
+                                                <div class="slider-1-des">
+                                                    <p>قیمت استثنایی <span>30% تخفیف</span></p>
+                                                </div>
+                                                <div class="slier-btn-1">
+                                                    <a title="shop now" asp-action="ShowProduct" asp-controller="Shop" class="shop-btn">هم اکنون بخرید</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- slider-wrapper end -->
+                            <!-- slider-wrapper start -->
+                            <div class="slider-wrapper" style="background-image:url(~/Layout/img/slider/home-3-02.jpg)">
+                                <div class="container">
+                                    <div class="row justify-content-end">
+                                        <div class="col-lg-6 col-md-7">
+                                            <div class="slider-text-info style-6 slider-text-animation">
+                                                <h1 class="title-1">واقعیت مجازی</h1>
+                                                <h2 class="title-2">عینک های 3D واقعیت مجازی</h2>
+                                                <div class="slider-1-des">
+                                                    <p><span>450,000 تومان</span>395,000 تومان</p>
+                                                </div>
+                                                <div class="slier-btn-1">
+                                                    <a title="shop now" asp-action="ShowProduct"asp-controller="Shop" class="shop-btn">هم اکنون بخرید</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- slider-wrapper end -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- slider-main-area end -->
+        <!-- section-row start -->
+        <div class="section-row">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <!-- deals-offer-day start -->
+                        @* <div class="deals-offer-day box-module">
+                        <div class="row">
+                        <div class="col-lg-12">
+                        <div class="secton-title title-3">
+                        <h2>پیشنهاد های روز </h2>
+                        </div>
+                        </div>
+                        </div>
+                        <div class="row">
+                        <div class="deals-offer-active owl-carousel">
+                        <div class="col-lg-6">
+                        <!-- single-deals-offer start -->
+                        <div class="single-deals-offer deals-offer-3">
+                        <div class="product-thumb">
+                        <a href="#" class="product-image"><img src="~/Layout/img/product/1.jpg" alt=""></a>
+                        <div class="label-product label-sale">-7%</div>
+                        </div>
+                        <div class="product-info">
+                        <div class="rating-box">
+                        <ul class="rating d-flex">
+                        <li><i class="ion-ios-star"></i></li>
+                        <li><i class="ion-ios-star"></i></li>
+                        <li><i class="ion-ios-star"></i></li>
+                        <li><i class="ion-android-star-outline"></i></li>
+                        <li><i class="ion-android-star-outline"></i></li>
+                        </ul>
+                        </div>
+                        <h4 class="product-name"><a href="#">لورم ایپسوم متن ساختگی</a></h4>
+                        <div class="price-box">
+                        <span class="new-price">80,000 تومان</span>
+                        <span class="old-price">86,000 تومان</span>
+                        </div>
+                        <p class="text-hurryup">عجله کنید! مهلت پیشنهاد:</p>
+                        <!-- countdown start -->
+                        <div class="countdown-deals" data-countdown="2022/03/01"></div>
+                        <!-- countdown end -->
+                        <div class="action-links">
+                        <a href="#" class="btn-cart">افزودن به سبد</a>
+                        </div>
+                        </div>
+                        </div>
+                        <!-- single-deals-offer end -->
+                        </div>
+                        <div class="col-lg-6">
+                        <!-- single-deals-offer start -->
+
+                        <div class="single-deals-offer deals-offer-3">
+                        <div class="product-thumb">
+                        <a href="#" class="product-image"><img src="~/Layout/img/product/9.jpg" alt=""></a>
+                        <div class="label-product label-sale">-7%</div>
+                        </div>
+                        <div class="product-info">
+                        <div class="rating-box">
+                        <ul class="rating d-flex">
+                        <li><i class="ion-ios-star"></i></li>
+                        <li><i class="ion-ios-star"></i></li>
+                        <li><i class="ion-ios-star"></i></li>
+                        <li><i class="ion-android-star-outline"></i></li>
+                        <li><i class="ion-android-star-outline"></i></li>
+                        </ul>
+                        </div>
+                        <h4 class="product-name"><a href="#">لورم ایپسوم متن ساختگی</a></h4>
+                        <div class="price-box">
+                        <span class="new-price">80,000 تومان</span>
+                        <span class="old-price">86,000 تومان</span>
+                        </div>
+                        <p class="text-hurryup">عجله کنید! مهلت پیشنهاد:</p>
+                        <!-- countdown start -->
+                        <div class="countdown-deals" data-countdown="2022/03/01"></div>
+                        <!-- countdown end -->
+                        <div class="action-links">
+                        <a href="#" class="btn-cart">افزودن به سبد</a>
+                        </div>
+                        </div>
+                        </div>
+                        <!-- single-deals-offer end -->
+                        </div>
+                        <div class="col-lg-6">
+                        <!-- single-deals-offer start -->
+                        <div class="single-deals-offer deals-offer-3">
+                        <div class="product-thumb">
+                        <a href="#" class="product-image"><img src="~/Layout/img/product/6.jpg" alt=""></a>
+                        <div class="label-product label-sale">-7%</div>
+                        </div>
+                        <div class="product-info">
+                        <div class="rating-box">
+                        <ul class="rating d-flex">
+                        <li><i class="ion-ios-star"></i></li>
+                        <li><i class="ion-ios-star"></i></li>
+                        <li><i class="ion-ios-star"></i></li>
+                        <li><i class="ion-android-star-outline"></i></li>
+                        <li><i class="ion-android-star-outline"></i></li>
+                        </ul>
+                        </div>
+                        <h4 class="product-name"><a href="#">لورم ایپسوم متن ساختگی</a></h4>
+                        <div class="price-box">
+                        <span class="new-price">80,000 تومان</span>
+                        <span class="old-price">86,000 تومان</span>
+                        </div>
+                        <p class="text-hurryup">عجله کنید! مهلت پیشنهاد:</p>
+                        <!-- countdown start -->
+                        <div class="countdown-deals" data-countdown="2022/03/01"></div>
+                        <!-- countdown end -->
+                        <div class="action-links">
+                        <a href="#" class="btn-cart">افزودن به سبد</a>
+                        </div>
+                        </div>
+                        </div>
+                        <!-- single-deals-offer end -->
+                        </div>
+                        </div>
+                        </div>
+                        </div> *@
+                        <!-- deals-offer-day end -->
+                        <!-- banner-area start -->
+                        <div class="banner-area pt-0">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6">
+                                    <!-- single-banner start -->
+                                    <div class="single-banner mt-30">
+                                        <a href="#">
+                                            <img src="~/Layout/img/banner/home-03-1.jpg" alt="">
+                                        </a>
+                                    </div>
+                                    <!-- single-banner end -->
+                                </div>
+                                <div class="col-lg-6 col-md-6">
+                                    <!-- single-banner start -->
+                                    <div class="single-banner mt-30">
+                                        <a href="#">
+                                            <img src="~/Layout/img/banner/home-03-2.jpg" alt="">
+                                        </a>
+                                    </div>
+                                    <!-- single-banner end -->
+                                </div>
+                            </div>
+                        </div>
+                        <!-- banner-area end -->
+                        @* <div>
+                        <div class="single-banner mt-30">
+                        <a href="#">
+                        <img src="~/Layout/img/banner/home-03-6.jpg" alt="">
+                        </a>
+                        <div class="single-banner mt-30">
+                        <a href="#">
+                        <img src="~/Layout/img/banner/home-03-7.jpg" alt="">
+                        </a>
+                        </div>
+                        </div>
+                        </div> *@
+
+
+                        <!-- product-area-style2 start -->
+                        
+                        <div class="product-area-style2 box-module">
+                            <div class="title-style-three title-3-color">
+                                <h2>جدیدترین گوشی های هوشمند</h2>
+                                <a href="#" class="view-all-btn">مشاهده همه</a>
+                            </div>
+                           
+                                <!-- prodict-three-wrapper start -->
+                                <div class="product-three-wrapper">
+                                    <div class="row">
+
+                                        <div class="product-three-active owl-carousel">
+                                        @foreach (var item in Model)
+                                        {
+                                            @if (item.CatgoryID == 1){
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+
+
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            @if (item.Discount != 0)
+                                                            {
+                                                                <div class="label-product">-@(string.Format("{0:0}", item.Discount))%</div>
+                                                            }
+
+                                                        <a href="single-product.html">
+
+                                                            @if (item.productImages != null && item.productImages.Any())
+                                                            {
+
+                                                                <div class="image-item">
+                                                                    @{
+                                                                        var firstImage = item.productImages != null && item.productImages.Any() ? item.productImages.FirstOrDefault() : null;
+                                                                    }
+
+
+
+
+                                                                    @foreach (var item2 in item.productImages)
+                                                                    {
+
+                                                                        <img src="@($"data:image/jpeg;base64,{Convert.ToBase64String(firstImage.ImgData)}")" />
+
+                                                                    }
+                                                                </div>
+
+                                                            }
+                                                            else
+                                                            {
+                                                                <p>تصویری برای این محصول موجود نیست.</p>
+                                                            }
+                                                        </a>
+                                                    <div class="action-links ">
+                                                        <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                        <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                        <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                    </div>
+                                                    <div class="add-to-cart">
+                                                        <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                    </div>
+                                                </div>
+                                                <div class="product-info">
+                                                    <div class="rating-box">
+                                                        <ul class="rating d-flex">
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-android-star-outline"></i></li>
+                                                            <li><i class="ion-android-star-outline"></i></li>
+                                                        </ul>
+                                                    </div>
+                                                    <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                    <div class="price-box">
+                                                        <span class="new-price"> @item.DiscountPrice تومان</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- sinle-product-item end -->
+                                        </div>}
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- prodict-three-wrapper end -->
+                        </div>
+                        <!-- product-area-style2 end -->
+                        <!-- product-area-style2 start -->
+                        <div class="product-area-style2 box-module">
+                            <div class="title-style-three title-3-color">
+                                <h2>جدیدترین اسپیکر های بلوتوثی</h2>
+                                <a href="#" class="view-all-btn">مشاهده همه</a>
+                            </div>
+                            <!-- prodict-three-wrapper start -->
+                            <div class="product-three-wrapper">
+                                <div class="row">
+                                    <div class="product-three-active owl-carousel">
+                                        <div class="col-lg-3">
+                                            <!-- sinle-product-item start -->
+                                            <div class="sinle-product-item">
+                                                <div class="product-thumb">
+                                                    <a href="single-product.html">
+                                                        <img class="primary-image" src="~/Layout/img/product/27.jpg" alt="">
+                                                    </a>
+                                                    <div class="action-links ">
+                                                        <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                        <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                        <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                    </div>
+                                                    <div class="add-to-cart">
+                                                        <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                    </div>
+                                                </div>
+                                                <div class="product-info">
+                                                    <div class="rating-box">
+                                                        <ul class="rating d-flex">
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-android-star-outline"></i></li>
+                                                            <li><i class="ion-android-star-outline"></i></li>
+                                                        </ul>
+                                                    </div>
+                                                    <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                    <div class="price-box">
+                                                        <span class="new-price">98,000 تومان</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- sinle-product-item end -->
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <!-- sinle-product-item start -->
+                                            <div class="sinle-product-item">
+                                                <div class="product-thumb">
+                                                    <a href="single-product.html">
+                                                        <img class="primary-image" src="~/Layout/img/product/28.jpg" alt="">
+                                                    </a>
+                                                    <div class="action-links ">
+                                                        <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                        <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                        <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                    </div>
+                                                    <div class="add-to-cart">
+                                                        <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                    </div>
+                                                </div>
+                                                <div class="product-info">
+                                                    <div class="rating-box">
+                                                        <ul class="rating d-flex">
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-android-star-outline"></i></li>
+                                                            <li><i class="ion-android-star-outline"></i></li>
+                                                        </ul>
+                                                    </div>
+                                                    <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                    <div class="price-box">
+                                                        <span class="new-price">241,000 تومان</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- sinle-product-item end -->
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <!-- sinle-product-item start -->
+                                            <div class="sinle-product-item">
+                                                <div class="product-thumb">
+                                                    <a href="single-product.html">
+                                                        <img class="primary-image" src="~/Layout/img/product/29.jpg" alt="">
+                                                    </a>
+                                                    <div class="action-links ">
+                                                        <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                        <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                        <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                    </div>
+                                                    <div class="add-to-cart">
+                                                        <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                    </div>
+                                                </div>
+                                                <div class="product-info">
+                                                    <div class="rating-box">
+                                                        <ul class="rating d-flex">
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-android-star-outline"></i></li>
+                                                            <li><i class="ion-android-star-outline"></i></li>
+                                                        </ul>
+                                                    </div>
+                                                    <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                    <div class="price-box">
+                                                        <span class="new-price">116,000 تومان</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- sinle-product-item end -->
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <!-- sinle-product-item start -->
+                                            <div class="sinle-product-item">
+                                                <div class="product-thumb">
+                                                    <a href="single-product.html">
+                                                        <img class="primary-image" src="~/Layout/img/product/15.jpg" alt="">
+                                                    </a>
+                                                    <div class="action-links ">
+                                                        <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                        <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                        <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                    </div>
+                                                    <div class="add-to-cart">
+                                                        <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                    </div>
+                                                </div>
+                                                <div class="product-info">
+                                                    <div class="rating-box">
+                                                        <ul class="rating d-flex">
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-android-star-outline"></i></li>
+                                                        </ul>
+                                                    </div>
+                                                    <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن</a></h4>
+                                                    <div class="price-box">
+                                                        <span class="new-price">98,000 تومان</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- sinle-product-item end -->
+                                        </div>
+                                        <div class="col-lg-3">
+                                            <!-- sinle-product-item start -->
+                                            <div class="sinle-product-item">
+                                                <div class="product-thumb">
+                                                    <a href="single-product.html">
+                                                        <img class="primary-image" src="~/Layout/img/product/21.jpg" alt="">
+                                                    </a>
+                                                    <div class="action-links ">
+                                                        <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                        <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                        <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                    </div>
+                                                    <div class="add-to-cart">
+                                                        <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                    </div>
+                                                </div>
+                                                <div class="product-info">
+                                                    <div class="rating-box">
+                                                        <ul class="rating d-flex">
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-ios-star"></i></li>
+                                                            <li><i class="ion-android-star-outline"></i></li>
+                                                        </ul>
+                                                    </div>
+                                                    <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن</a></h4>
+                                                    <div class="price-box">
+                                                        <span class="new-price">98,000 تومان</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- sinle-product-item end -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- prodict-three-wrapper end -->
+                        </div>
+                        <!-- product-area-style2 end -->
+                        <!-- banner-area start -->
+                        @* <div class="banner-area">
+                        <div class="row">
+                        <div class="col-lg-4 col-md-4">
+                        <!-- single-banner start -->
+                        <div class="single-banner mt-30">
+                        <a href="#">
+                        <img src="~/Layout/img/banner/home-03-3.jpg" alt="">
+                        </a>
+                        </div>
+                        <!-- single-banner end -->
+                        <!-- single-banner start -->
+                        <div class="single-banner mt-30">
+                        <a href="#">
+                        <img src="~/Layout/img/banner/home-03-4.jpg" alt="">
+                        </a>
+                        </div>
+                        <!-- single-banner end -->
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                        <!-- single-banner start -->
+                        <div class="single-banner mt-30">
+                        <a href="#">
+                        <img src="~/Layout/img/banner/home-03-5.jpg" alt="">
+                        </a>
+                        </div>
+                        <!-- single-banner end -->
+                        </div>
+                        <div class="col-lg-4 col-md-4">
+                        <!-- single-banner start -->
+
+                        <!-- single-banner end -->
+                        <!-- single-banner start -->
+
+                        <!-- single-banner end -->
+                        </div>
+                        </div>
+                        </div> *@
+                        <!-- banner-area end -->
+                        <!-- product-area start -->
+                        <div class="product-area box-module">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="tabs-categorys-list secton-title title-3">
+                                        <ul class="nav" role="tablist">
+                                            <li role="presentation" class="active"><a href="#new-arrivals" aria-controls="new-arrivals" role="tab" data-toggle="tab">محبوب ترین ها</a></li>
+                                            <li role="presentation"><a href="#best-sellers" aria-controls="best-sellers" role="tab" data-toggle="tab">پرفروش ها</a></li>
+                                            <li role="presentation"><a href="#on-sellers" aria-controls="on-sellers" role="tab" data-toggle="tab">جدیدترین ها</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- tab-contnt start -->
+                            <div class="tab-content">
+                                <div role="tabpanel" class="tab-pane active" id="new-arrivals">
+                                    <div class="product-wrapper ">
+                                        <div class="row">
+                                            <div class="prodict-active owl-carousel">
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/3.jpg" alt="">
+                                                                <img class="secondary-image" src="~/Layout/img/product/2.jpg" alt="">
+                                                            </a>
+                                                            <div class="label-product">-7%</div>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">98,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/4.jpg" alt="">
+                                                            </a>
+                                                            <div class="label-product">-7%</div>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">241,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/5.jpg" alt="">
+                                                                <img class="secondary-image" src="~/Layout/img/product/6.jpg" alt="">
+                                                            </a>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">116,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/7.jpg" alt="">
+                                                            </a>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">98,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/8.jpg" alt="">
+                                                            </a>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">98,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/9.jpg" alt="">
+                                                            </a>
+                                                            <div class="label-product label-sale labele-sale-2">-7%</div>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">80,000 تومان</span>
+                                                                <span class="new-price">86,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/10.jpg" alt="">
+                                                            </a>
+                                                            <div class="label-product label-sale labele-sale-2">-10%</div>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">80,000 تومان</span>
+                                                                <span class="new-price">86,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/11.jpg" alt="">
+                                                            </a>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">$210.00</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div role="tabpanel" class="tab-pane" id="best-sellers">
+                                    <div class="product-wrapper">
+                                        <div class="row">
+                                            <div class="prodict-active owl-carousel">
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/1.jpg" alt="">
+                                                            </a>
+                                                            <div class="label-product">-7%</div>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">98,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/19.jpg" alt="">
+                                                            </a>
+                                                            <div class="label-product">-7%</div>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">241,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/5.jpg" alt="">
+                                                                <img class="secondary-image" src="~/Layout/img/product/6.jpg" alt="">
+                                                            </a>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">116,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/20.jpg" alt="">
+                                                            </a>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">98,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/8.jpg" alt="">
+                                                            </a>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">98,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/9.jpg" alt="">
+                                                            </a>
+                                                            <div class="label-product label-sale labele-sale-2">-7%</div>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">80,000 تومان</span>
+                                                                <span class="new-price">86,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/10.jpg" alt="">
+                                                            </a>
+                                                            <div class="label-product label-sale labele-sale-2">-10%</div>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">80,000 تومان</span>
+                                                                <span class="new-price">86,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/11.jpg" alt="">
+                                                            </a>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">$210.00</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div role="tabpanel" class="tab-pane" id="on-sellers">
+                                    <div class="product-wrapper">
+                                        <div class="row">
+                                            <div class="prodict-active owl-carousel">
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/1.jpg" alt="">
+                                                            </a>
+                                                            <div class="label-product">-7%</div>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">98,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/6.jpg" alt="">
+                                                            </a>
+                                                            <div class="label-product">-7%</div>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">241,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/5.jpg" alt="">
+                                                                <img class="secondary-image" src="~/Layout/img/product/6.jpg" alt="">
+                                                            </a>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">116,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/15.jpg" alt="">
+                                                            </a>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">98,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/8.jpg" alt="">
+                                                            </a>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">98,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/17.jpg" alt="">
+                                                            </a>
+                                                            <div class="label-product label-sale labele-sale-2">-7%</div>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">80,000 تومان</span>
+                                                                <span class="new-price">86,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/18.jpg" alt="">
+                                                            </a>
+                                                            <div class="label-product label-sale labele-sale-2">-10%</div>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">80,000 تومان</span>
+                                                                <span class="new-price">86,000 تومان</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-3">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img class="primary-image" src="~/Layout/img/product/11.jpg" alt="">
+                                                            </a>
+                                                            <div class="action-links ">
+                                                                <a class="action-btn btn-wishlist" href="#"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a class="action-btn btn-compare" href="#"><i class="ion-arrow-swap"></i></a>
+                                                                <a class="action-btn btn-quickview" data-toggle="modal" data-target="#exampleModalCenter" href="#"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                            <div class="add-to-cart">
+                                                                <a class="btn-cart btn-yellow" href="#"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">لورم ایپسوم</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">$210.00</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- tab-contnt end -->
+
+                        </div>
+                        <!-- product-area end -->
+                        <!-- our-brand area start -->
+                        @*  <div class="our-brand-area box-module">
+                        <div class="brand-active owl-carousel">
+                        <div class="single-brand-itme">
+                        <a href="#"><img src="~/Layout/img/brand/1.jpg" alt=""></a>
+                        </div>
+                        <div class="single-brand-itme">
+                        <a href="#"><img src="~/Layout/img/brand/2.jpg" alt=""></a>
+                        </div>
+                        <div class="single-brand-itme">
+                        <a href="#"><img src="~/Layout/img/brand/3.jpg" alt=""></a>
+                        </div>
+                        <div class="single-brand-itme">
+                        <a href="#"><img src="~/Layout/img/brand/4.jpg" alt=""></a>
+                        </div>
+                        <div class="single-brand-itme">
+                        <a href="#"><img src="~/Layout/img/brand/5.jpg" alt=""></a>
+                        </div>
+                        </div>
+                        </div> *@
+                        <!-- our-brand area end -->
+                        <!-- product-category-area start -->
+                        @*  <div class="product-category-area">
+                        <div class="row">
+                        <div class="col-lg-8">
+                        <!-- from-our-blog-wrapper start -->
+                        <div class="from-our-blog-wrapper box-module">
+                        <div class="secton-title title-3">
+                        <h2>از بلاگ ما</h2>
+                        </div>
+                        <div class="row">
+                        <div class="from-blog owl-carousel">
+                        <div class="col-lg-6">
+                        <div class="single-from-blog">
+                        <div class="from-blog-img"><img src="~/Layout/img/blog/home-blog-1.jpg" alt=""></div>
+                        <div class="from-blog-contend text-center">
+                        <h4><a href="#">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت</a></h4>
+                        <div class="blog-articles-date">
+                        29 تیر 1397
+                        </div>
+                        </div>
+                        </div>
+                        </div>
+                        <div class="col-lg-6">
+                        <div class="single-from-blog">
+                        <div class="from-blog-img"><img src="~/Layout/img/blog/home-blog-2.jpg" alt=""></div>
+                        <div class="from-blog-contend text-center">
+                        <h4><a href="#">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت</a></h4>
+                        <div class="blog-articles-date">
+                        29 تیر 1397
+                        </div>
+                        </div>
+                        </div>
+                        </div>
+                        <div class="col-lg-6">
+                        <div class="single-from-blog">
+                        <div class="from-blog-img"><img src="~/Layout/img/blog/home-blog-2.jpg" alt=""></div>
+                        <div class="from-blog-contend text-center">
+                        <h4><a href="#">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت</a></h4>
+                        <div class="blog-articles-date">
+                        29 تیر 1397
+                        </div>
+                        </div>
+                        </div>
+                        </div>
+                        </div>
+                        </div>
+                        </div>
+                        <!-- from-our-blog-wrapper end -->
+                        </div>
+
+                        <div class="col-lg-4 col-md-12">
+                        <!-- signup-newsletter-wrapper start -->
+                        <div class="signup-newsletter-wrapper box-module">
+                        <div class="secton-title title-3">
+                        <h2>در خبرنامه ما عضو شوید</h2>
+                        </div>
+                        <div class="product-category-inner">
+                        <label>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم</label>
+                        <div class="box-content newleter-content">
+                        <form id="subscribe-normal" name="subscribe">
+                        <input class="subscribe-email" type="text" placeholder="ایمیل خود را وارد کنید ...">
+                        </form>
+                        <a class="subscribe-btn btn-3" href="#">اشتراک</a>
+                        </div>
+                        <p class="text-dontspam">ما به شما اسپم نخواهیم فرستاد!</p>
+                        <div class="social-follow">
+                        <div class="secton-title">
+                        <h2>ما را در شبکه های اجتماعی دنبال کنید</h2>
+
+                        </div>
+                        </div>
+                        <!-- signup-newsletter-wrapper end -->
+                        </div>
+                        </div>
+                        </div> *@
+                        <!-- product-category-area start -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- section-row end -->
+
+       
+        
+        @*     <!-- Modal -->
+            <div class="modal fade modal-wrapper" id="exampleModalCenter">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">×</span>
+                        </button>
+                        <div class="modal-inner-area row">
+                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="single-product-tab">
+                                    <div class="zoomWrapper">
+                                        <div id="img-1" class="zoomWrapper single-zoom">
+                                            <a href="#">
+                                                <img id="zoom1" src="~/Layout/img/product/1.jpg" data-zoom-image="~/Layout/img/product/1.jpg" alt="big-1">
+                                            </a>
+                                        </div>
+                                        <div class="single-zoom-thumb">
+                                            <ul class="s-tab-zoom single-product-active owl-carousel" id="gallery_01">
+                                                <li>
+                                                    <a href="#" class="elevatezoom-gallery active" data-update="" data-image="~/Layout/img/product/1.jpg" data-zoom-image="~/Layout/img/product/1.jpg"><img src="~/Layout/img/product/1.jpg" alt="zo-th-1"></a>
+                                                </li>
+                                                <li class="">
+                                                    <a href="#" class="elevatezoom-gallery" data-image="~/Layout/img/product/2.jpg" data-zoom-image="~/Layout/img/product/2.jpg"><img src="~/Layout/img/product/2.jpg" alt="zo-th-2"></a>
+                                                </li>
+                                                <li class="">
+                                                    <a href="#" class="elevatezoom-gallery" data-image="~/Layout/img/product/3.jpg" data-zoom-image="~/Layout/img/product/3.jpg"><img src="~/Layout/img/product/3.jpg" alt="ex-big-3"></a>
+                                                </li>
+                                                <li class="">
+                                                    <a href="#" class="elevatezoom-gallery" data-image="~/Layout/img/product/4.jpg" data-zoom-image="~/Layout/img/product/4.jpg"><img src="~/Layout/img/product/4.jpg" alt="zo-th-4"></a>
+                                                </li>
+                                                <li class="">
+                                                    <a href="#" class="elevatezoom-gallery" data-image="~/Layout/img/product/5.jpg" data-zoom-image="~/Layout/img/product/5.jpg"><img src="~/Layout/img/product/5.jpg" alt="zo-th-5"></a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                          
+                                <div class="col-lg-6 col-md-6 col-sm-12">
+                                    <!-- product-thumbnail-content start -->
+                                <div class="quick-view-content">
+                                    <div class="product-info">
+                                        <h2>لورم ایپسوم متن ساختگی</h2>
+                                        <div class="rating-box">
+                                            <ul class="rating d-flex">
+                                                <li><i class="ion-ios-star"></i></li>
+                                                <li><i class="ion-ios-star"></i></li>
+                                                <li><i class="ion-ios-star"></i></li>
+                                                <li><i class="ion-android-star-outline"></i></li>
+                                                <li><i class="ion-android-star-outline"></i></li>
+                                            </ul>
+                                        </div>
+                                        <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم</p>
+
+                                        <div class="price-box">
+                                            <span class="new-price">@item.DiscountPrice تومان</span>
+                                            <span class="old-price">@item.price تومان</span>
+                                        </div>
+
+                                        <ul class="list-unstyled">
+                                            <li>برند: <a href="#">@item.CompanyID</a></li>
+                                            <li>کد محصول: 254</li>
+                                            <li>امتیاز: 4.5</li>
+                                            <li>وضعیت: موجود</li>
+                                        </ul>
+
+                                        <div class="quick-add-to-cart">
+                                            <form class="modal-cart">
+                                                <div class="quantity">
+                                                    <label>تعداد</label>
+                                                    <div class="cart-plus-minus">
+                                                        <input type="number" value="1" min="0" step="1" class="input-box">
+                                                    </div>
+                                                </div>
+                                                <button class="add-to-cart" type="submit">افزودن به سبد</button>
+                                                <ul class="wishlist-compare-btn">
+                                                    <li><a class="wishlist" href="#"><i class="ion-heart"></i> افزودن به علاقه‌مندی‌ها</a></li>
+                                                    <li><a class="compare" href="#"><i class="ion-arrow-swap"></i> مقایسه</a></li>
+                                                </ul>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- product-thumbnail-content end -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> *@
+        
+    </div>
+</div>

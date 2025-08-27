@@ -1,0 +1,62 @@
+﻿@model ProductViewsModels
+@{
+    ViewData["Title"] = "افزودن کالا";
+}
+
+<div class="col-lg-6 col-md-6 col-sm-12">
+    <div class="customer-login-register">
+        <h3>افزودن کالا</h3>
+        <div class="login-Register-info">
+            <form asp-action="AddProductConfirm" asp-controller="Shop" method="post" enctype="multipart/form-data">
+             
+                <p class="coupon-input form-row-first">
+                    <label>نام کالا <span class="required">*</span></label>
+                    <input type="text" asp-for="ProductName">
+                </p>
+                <p class="coupon-input form-row-last">
+                    <label>قیمت کالا <span class="required">*</span></label>
+                    <input type="number" asp-for="price">
+
+                </p>
+                   <p class="coupon-input form-row-last">
+                    <label>توضیحات <span class="required">*</span></label>
+                    <input type="text" asp-for="ProductDescription">
+                </p>
+                   <p class="coupon-input form-row-last">
+                    <label>تخفیف <span class="required"></span></label>
+                    <input type="number" asp-for="Discount">
+                </p>
+                <p class="coupon-input form-row-last">
+                    <label for="ProductImages">عکس‌ها:</label>
+                    <input type="file" asp-for="ProductImges" multiple />
+                </p>
+                <p class="coupon-input form-row-last">
+
+                    <label>Colors:</label>
+                    @foreach (var color in Model.AvailableColors)
+                    {
+                        <input type="checkbox" name="SelectedColorIds" value="@color.ColorID" />
+                        <label>@color.Colorname</label>
+                    }
+                   </p>   
+                    
+        <p class="coupon-input form-row-last">
+                    <label for="CategoryId">دسته بندی<span class="required">*</span></label>
+                <select asp-for="CatgoryID" asp-items="@(new SelectList(Model.Categories, "CatgoryID", "ProductCategoryName"))" class="form-control">
+                    
+                </select>
+                </p>
+                <p class="coupon-input form-row-last">
+                    <label for="CategoryId">شرکت سازنده</label>
+                    <select asp-for="CompanyID" asp-items="@(new SelectList(Model.Companies, "CompanyID", "Productcompany"))" class="form-control">
+                    </select>
+                </p>
+                <p>Product added on: @Model.Date</p>
+                <div class="clear"></div>
+                <p>
+                    <button value="Login" name="login" class="button-login" type="submit">افزودن</button>                    
+                </p>
+            </form>
+        </div>
+    </div>
+</div>

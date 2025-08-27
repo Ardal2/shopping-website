@@ -1,0 +1,152 @@
+﻿@model SingUpViewModels
+
+
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<title>موبایل فروشی</title>
+<meta name="description" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="shortcut icon" type="image/png" href="~/Layout/img/favicon.png">
+<!-- all CSS hear -->
+<link rel="stylesheet" href="~/Layout/css/bootstrap.min.css">
+<link rel="stylesheet" href="~/Layout/css/font-awesome.min.css">
+<link rel="stylesheet" href="~/Layout/css/ionicons.min.css">
+<link rel="stylesheet" href="~/Layout/css/animate.css">
+<link rel="stylesheet" href="~/Layout/css/nice-select.css">
+<link rel="stylesheet" href="~/Layout/css/jquery-ui.css">
+<link rel="stylesheet" href="~/Layout/css/owl.carousel.min.css">
+<link rel="stylesheet" href="~/Layout/css/mainmenu.css">
+<link rel="stylesheet" href="~/Layout/css/style.css">
+<link rel="stylesheet" href="~/Layout/css/responsive.css">
+<script src="~/Layout/~/Layout/js/vendor/modernizr-2.8.3.min.~/Layout/js"></script>
+
+<div class="form-container">
+    <h2>@ViewData["Title"]</h2>
+
+    <!-- نمایش پیام‌های خطا و موفقیت -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <!-- فرم ثبت نام -->
+    <form method="post" asp-action="SignUpConfirm" asp-controller="Account">
+        <div class="form-group">
+            <label for="UserName">نام کاربری:</label>
+            <input type="text" id="UserName" name="UserName" class="form-control" required />
+            <span asp-validation-for="UserName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="PhoneNumber">شماره تلفن همراه:</label>
+            <input type="text" id="PhoneNumber" name="PhoneNumber" class="form-control" required />
+            <span class="example">(مثال: 09122308000)</span>
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="Password">رمز عبور:</label>
+            <input type="password" id="Password" name="Password" class="form-control" required />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="RepeatPassword">تکرار رمز عبور:</label>
+            <input type="password" id="RepeatPassword" name="RepeatPassword" class="form-control" required />
+            <span asp-validation-for="RepeatPassword" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">ثبت نام</button>
+        </div>
+    </form>
+</div>
+<style>
+    .form-container {
+        width: 50%;
+        margin: 0 auto;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+        .form-container h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    input.form-control {
+        width: 100%;
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+    }
+
+        input.form-control:focus {
+            border-color: #4e73df;
+            outline: none;
+        }
+
+    button.btn {
+        width: 100%;
+        padding: 10px;
+        background-color: #4e73df;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+        button.btn:hover {
+            background-color: #2e59d9;
+        }
+
+    .alert {
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+    }
+
+    .alert-danger {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+    }</style>
+<!-- jquery -->
+<script src="~/Layout/js/vendor/jquery-1.12.4.min.~/Layout/js"></script>
+<!-- all plugins ~/Layout/js hear -->
+<script src="~/Layout/js/popper.min.js"></script>
+<script src="~/Layout/js/bootstrap.min.js"></script>
+<script src="~/Layout/js/owl.carousel.min.js"></script>
+<script src="~/Layout/js/jquery.mainmenu.js"></script>
+<script src="~/Layout/js/ajax-email.js"></script>
+<script src="~/Layout/js/plugins.js"></script>
+<!-- main ~/Layout/js -->

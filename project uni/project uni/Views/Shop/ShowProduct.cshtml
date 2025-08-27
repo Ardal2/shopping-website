@@ -1,0 +1,576 @@
+﻿@model ProductViewsModels
+@{
+    ViewData["Title"] = "ShowProduct";
+}
+<body>
+    <div class="content-wraper bg-gray">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 order-2 order-lg-1">
+                    <!-- filter-price start -->
+                  @*   <div class="filter-price sidebar-categores-box mt-60">
+                        <div class="secton-title">
+                            <h2>قیمت</h2>
+                        </div> *@
+           @*              <div class="filter-price-content">
+                            <form asp-action="ShowProductRange" asp-controller="Shop" method="get">
+                                <div id="price-slider" class="price-slider ui-slider ui-slider-horizontal ui-widget ui-widget-content ui-corner-all"><div class="ui-slider-range ui-widget-header ui-corner-all" style="left: 13.5714%; width: 57.8571%;"></div><span class="ui-slider-handle ui-state-default ui-corner-all" tabindex="0" style="left: 13.5714%;"></span><span class="ui-slider-handle ui-state-default ui-corner-all" tabindex="0" style="left: 71.4286%;"></span></div>
+                                <div class="filter-price-wapper">
+                                    <div class="filter-price-cont">
+                                        <div class="input-type">
+                                            <input type="hidden" id="max-price" value="1050000">
+                                            <span id="max-price-text">1050000 تومان</span>
+                                        </div>
+                                        <span>&nbsp;—&nbsp;</span>
+                                        <div class="input-type">
+                                            <input type="hidden" id="min-price" value="240000">
+                                            <span id="min-price-text">240000 تومان</span>
+                                            <button type="submit">فیلتر</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div> *@
+                    @* </div> *@
+                    <!-- filter-price end -->
+                    <!-- categories-box start -->
+                    <form asp-action="ShowProduct" asp-controller="Shop" id="categoryForm">
+                        <div class="categories-box sidebar-categores-box">
+                            <div class="secton-title">
+                                <h2>دسته بندی ها</h2>
+                            </div>
+                            <div class="sidebar-categores-inner">
+                                <div class="filter-group">
+                                    <a href="#" data-category-id="1">لوازم جانبی</a>
+                                    
+                                    <a href="#" data-category-id="3">تلفن هوشمند</a>
+                                   
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" name="categoryId" id="categoryId" value="0">
+                    </form>
+
+                    <!-- categories-box end -->
+                    <!-- color-box start -->
+                    <div class="color-box sidebar-categores-box">
+                        <div class="secton-title">
+                            <h2>رنگ</h2>
+                        </div>
+                        <div class="sidebar-categores-inner">
+                            <div class="filter-group">
+                                <a href="#">سبز (5)</a>
+                                <a href="#">صورتی (5)</a>
+                                <a href="#">قرمز (2)</a>
+                                <a href="#">سفید (11)</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- color-box end -->
+                    <!-- facture-box start -->
+                    <div class="facture-box sidebar-categores-box">
+                        <div class="secton-title">
+                            <h2>سازنده</h2>
+                        </div>
+                        <div class="sidebar-categores-inner">
+                            <div class="filter-group">
+                                <a id="company"></a>
+                                <a href="#" data-company-id="1">سامسونگ</a>
+                                <a href="#" data-company-id="2">اپل</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- facture-box end -->
+                    <!-- single-banner start -->
+                    <div class="single-banner mt-30 text-center">
+                        <a href="#">
+                            <img alt="" src="img/banner/home-04-5.jpg">
+                        </a>
+                    </div>
+                    <!-- single-banner start -->
+                </div>
+                <div class="col-lg-9 order-1 order-lg-2">
+                    <div class="row">
+                        <div class="col">
+                            <div class="shop-top-bar mt-60">
+                                <div class="shop-bar-inner">
+                                    <div class="product-view-mode">
+                                        <!-- shop-item-filter-list start -->
+                                        <ul role="tablist" class="nav shop-item-filter-list">
+                                            <li role="presentation" class="active"><a href="#grid" aria-controls="grid" role="tab" data-toggle="tab" class="active show" aria-selected="true"><i class="fa fa-th"></i></a></li>
+                                            <li role="presentation"><a href="#list" aria-controls="list" role="tab" data-toggle="tab" class="" aria-selected="false"><i class="fa fa-th-list"></i></a></li>
+                                        </ul>
+                                        <!-- shop-item-filter-list end -->
+                                    </div>
+                                    <div class="toolbar-amount">
+                                        <span>در حال نمایش 1 تا 9 از 15</span>
+                                    </div>
+                                </div>
+                                <div class="product-select-box">
+                                    <div class="product-show">
+                                        <p>نمایش:</p>
+                                        <select class="nice-select" name="showing" style="display: none;">
+                                            <option value="1">8</option>
+                                            <option value="2">12</option>
+                                            <option value="3">16</option>
+                                            <option value="4">20</option>
+                                            <option value="5">24</option>
+                                        </select><div class="nice-select" tabindex="0"><span class="current">12</span><ul class="list"><li data-value="1" class="option">8</li><li data-value="2" class="option selected focus">12</li><li data-value="3" class="option">16</li><li data-value="4" class="option">20</li><li data-value="5" class="option">24</li></ul></div>
+                                    </div>
+                                    <div class="product-short">
+                                        <p>مرتب سازی:</p>
+                                        <select class="nice-select" name="sortby" style="display: none;">
+                                            <option value="trending">پیش فرض</option>
+                                            <option value="sales">نام صعودی</option>
+                                            <option value="sales">نام نزولی</option>
+                                            <option value="rating">قیمت کم به زیاد</option>
+                                            <option value="date">امتیاز</option>
+                                            <option value="price-asc">مدل صعودی</option>
+                                            <option value="price-asc">مدل نزولی</option>
+                                        </select><div class="nice-select" tabindex="0"><span class="current">پیش فرض</span><ul class="list"><li data-value="trending" class="option selected">پیش فرض</li><li data-value="sales" class="option">نام صعودی</li><li data-value="sales" class="option">نام نزولی</li><li data-value="rating" class="option">قیمت کم به زیاد</li><li data-value="date" class="option">امتیاز</li><li data-value="price-asc" class="option">مدل صعودی</li><li data-value="price-asc" class="option">مدل نزولی</li></ul></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shop-products-wrapper">
+                        <div class="tab-content">
+                            <div id="grid" class="tab-pane fade active show" role="tabpanel">
+                                <div class="shop-product-wrap box-module">
+                                    <div class="row">
+
+                                        @foreach (var item in Model.Products)
+                                        {
+                                            <div class="col-lg-3 col-md-4 col-sm-6">
+                                                <!-- sinle-product-item start -->
+                                                <div class="sinle-product-item mb-20">
+                                                    <div class="product-thumb">
+                                                        @if (item.Discount != 0)
+                                                        {
+                                                            <div class="label-product">-@(string.Format("{0:0}", item.Discount))%</div>
+                                                        }
+
+                                                        <a href="single-product.html">
+
+                                                            @if (item.productImages != null && item.productImages.Any())
+                                                            {
+
+                                                                <div class="image-item">
+                                                                    @{
+                                                                        var firstImage = item.productImages != null && item.productImages.Any() ? item.productImages.FirstOrDefault() : null;
+                                                                    }
+
+
+
+
+                                                                    @foreach (var item2 in item.productImages)
+                                                                    {
+
+                                                                        <img src="@($"data:image/jpeg;base64,{Convert.ToBase64String(firstImage.ImgData)}")" />
+
+                                                                    }
+                                                                </div>
+
+                                                            }
+                                                            else
+                                                            {
+                                                                <p>تصویری برای این محصول موجود نیست.</p>
+                                                            }
+                                                        </a>
+                                                        <div class="action-links">
+
+                                                            @if (User.Identity.IsAuthenticated)
+                                                            {
+
+                                                                <a asp-action="AddToWishlist" asp-controller="Cart" asp-route-productId="@item.ID" class="action-btn btn-wishlist"><i class="ion-android-favorite-outline"></i></a>
+                                                            }
+                                                            else
+                                                            {
+
+                                                                <a asp-action="Singin" asp-controller="Account" class="action-btn btn-wishlist"><i class="ion-android-favorite-outline"></i></a>
+
+                                                            }
+
+                                                            <a href="#" data-target="#exampleModalCenter" data-toggle="modal" class="action-btn btn-quickview"><i class="ion ion-ios-eye"></i></a>
+                                                        </div>
+                                                        @if (User.Identity.IsAuthenticated)
+                                                        {
+                                                            <div class="add-to-cart">
+                                                                <a asp-action="AddToCart" asp-controller="Cart" class="btn-cart" asp-route-id="@item.ID"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="add-to-cart">
+                                                                <a asp-action="Singin" asp-controller="Account" class="btn-cart"><span> افزودن به سبد </span></a>
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                    <div class="product-info">
+                                                        <div class="rating-box">
+                                                            <ul class="rating d-flex">
+                                                                <li><i class="ion-ios-star"></i></li>
+                                                                <li><i class="ion-ios-star"></i></li>
+                                                                <li><i class="ion-ios-star"></i></li>
+                                                                <li><i class="ion-ios-star"></i></li>
+                                                                <li><i class="ion-android-star-outline"></i></li>
+                                                            </ul>
+                                                        </div>
+                                                        <h4 class="product-name"><a href="">@item.ProductName</a></h4>
+                                                        <div class="price-box">
+                                                            <span class="new-price">@(string.Format("{0:0,0}", item.DiscountPrice)) تومان</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- sinle-product-item end -->
+                                            </div>
+
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="list" class="tab-pane fade" role="tabpanel">
+                                <div class="shop-product-list-wrap box-module">
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="row product-layout-list">
+                                                @foreach (var item in Model.Products)
+                                                {
+                                                    <div class="col-lg-5 col-md-5">
+
+                                                        <!-- sinle-product-item start -->
+                                                        <div class="sinle-product-item">
+
+                                                            <div class="product-thumb">
+                                                                @if (item.Discount != 0)
+                                                                {
+                                                                    <div class="label-product">-@(string.Format("{0:0}", item.Discount))%</div>
+                                                                }
+                                                                <a asp-action="ShowProduct" asp-controller="Shop">
+                                                                    @if (item.productImages != null && item.productImages.Any())
+                                                                    {
+
+                                                                        <div class="image-item">
+                                                                            @{
+                                                                                var firstImage = item.productImages != null && item.productImages.Any() ? item.productImages.FirstOrDefault() : null;
+                                                                            }
+
+
+
+
+                                                                            <p>/images/@item.productImages</p>
+                                                                            @foreach (var item2 in item.productImages)
+                                                                            {
+                                                                                <a>
+                                                                                    <img src="@($"data:image/jpeg;base64,{Convert.ToBase64String(firstImage.ImgData)}")" />
+                                                                                </a>
+                                                                            }
+                                                                        </div>
+
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <p>تصویری برای این محصول موجود نیست.</p>
+                                                                    }
+                                                                </a>
+                                                                <div class="action-links">
+                                                                    @if (User.Identity.IsAuthenticated)
+                                                                    {
+
+                                                                        <a asp-action="AddToWishlist" asp-controller="Cart" asp-route-productId="@item.ID" class="action-btn btn-wishlist"><i class="ion-android-favorite-outline"></i></a>
+                                                                    }
+                                                                    else
+                                                                    {
+
+                                                                        <a asp-action="Singin" asp-controller="Account" class="action-btn btn-wishlist"><i class="ion-android-favorite-outline"></i></a>
+
+                                                                    }
+
+                                                                    <a href="#" data-target="#exampleModalCenter" data-toggle="modal" class="action-btn btn-quickview"><i class="ion ion-ios-eye"></i></a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <!-- sinle-product-item end -->
+                                                    </div>
+
+                                                    <div class="col-lg-7 col-md-7">
+                                                        <div class="product-info">
+                                                            <div class="rating-box">
+                                                                <ul class="rating d-flex">
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-ios-star"></i></li>
+                                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                                </ul>
+                                                            </div>
+                                                            <h4 class="product-name"><a href="single-product.html">@item.ProductName</a></h4>
+                                                            <div class="price-box">
+                                                                <span class="new-price">@(string.Format("{0:0,0}", item.DiscountPrice)) تومان</span>
+                                                            </div>
+                                                            <p class="product-des">@item.ProductDescription</p>
+                                                            @if (User.Identity.IsAuthenticated)
+                                                            {
+                                                                <button class="list-btn-cart">  <a asp-action="AddToCart" asp-controller="Cart" asp-route-id="@item.ID"> <span>افزودن به سبد</span> </a></button>
+                                                            }
+                                                            else
+                                                            {
+                                                                <button class="list-btn-cart"><a asp-action="Singin" asp-controller="Account"><span>افزودن به سبد</span></a>/></button>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+
+                                            <div class="row product-layout-list">
+                                                <div class="col-lg-5 col-md-5">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img alt="" src="img/product/16.jpg" class="primary-image">
+                                                            </a>
+                                                            <div class="action-links">
+                                                                <a href="#" class="action-btn btn-wishlist"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a href="#" class="action-btn btn-compare"><i class="ion-arrow-swap"></i></a>
+                                                                <a href="#" data-target="#exampleModalCenter" data-toggle="modal" class="action-btn btn-quickview"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-7 col-md-7">
+                                                    <div class="product-info">
+                                                        <div class="rating-box">
+                                                            <ul class="rating d-flex">
+                                                                <li><i class="ion-ios-star"></i></li>
+                                                                <li><i class="ion-ios-star"></i></li>
+                                                                <li><i class="ion-ios-star"></i></li>
+                                                                <li><i class="ion-ios-star"></i></li>
+                                                                <li><i class="ion-android-star-outline"></i></li>
+                                                            </ul>
+                                                        </div>
+                                                        <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                        <div class="price-box">
+                                                            <span class="new-price">$59.00</span>
+                                                        </div>
+                                                        <p class="product-des">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و</p>
+                                                        <button class="list-btn-cart"><span>افزودن به سبد</span></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row product-layout-list">
+                                                <div class="col-lg-5 col-md-5">
+                                                    <!-- sinle-product-item start -->
+                                                    <div class="sinle-product-item">
+                                                        <div class="product-thumb">
+                                                            <a href="single-product.html">
+                                                                <img alt="" src="img/product/23.jpg" class="primary-image">
+                                                                <img alt="" src="img/product/22.jpg" class="secondary-image">
+                                                            </a>
+                                                            <div class="action-links">
+                                                                <a href="#" class="action-btn btn-wishlist"><i class="ion-android-favorite-outline"></i></a>
+                                                                <a href="#" class="action-btn btn-compare"><i class="ion-arrow-swap"></i></a>
+                                                                <a href="#" data-target="#exampleModalCenter" data-toggle="modal" class="action-btn btn-quickview"><i class="ion ion-ios-eye"></i></a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- sinle-product-item end -->
+                                                </div>
+                                                <div class="col-lg-7 col-md-7">
+                                                    <div class="product-info">
+                                                        <div class="rating-box">
+                                                            <ul class="rating d-flex">
+                                                                <li><i class="ion-ios-star"></i></li>
+                                                                <li><i class="ion-ios-star"></i></li>
+                                                                <li><i class="ion-ios-star"></i></li>
+                                                                <li><i class="ion-ios-star"></i></li>
+                                                                <li><i class="ion-android-star-outline"></i></li>
+                                                            </ul>
+                                                        </div>
+                                                        <h4 class="product-name"><a href="single-product.html">لورم ایپسوم متن ساختگی</a></h4>
+                                                        <div class="price-box">
+                                                            <span class="new-price">$59.00</span>
+                                                        </div>
+                                                        <p class="product-des">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و</p>
+                                                        <button class="list-btn-cart"><span>افزودن به سبد</span></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- paginatoin-area start -->
+                        <div class="paginatoin-area">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6">
+                                    <!-- نمایش بازه محصولات در حال نمایش -->
+                                    <p>در حال نمایش @((Model.CurrentPage - 1) * 10 + 1)-@Math.Min(Model.CurrentPage * 10, Model.TotalPages * 10) از @Model.TotalPages محصول</p>
+                                </div>
+
+                                <div class="col-lg-6 col-md-6">
+                                    <!-- لیست صفحه‌بندی -->
+                                    <ul class="pagination-box">
+                                        @if (Model.CurrentPage > 1)
+                                        {
+                                            <li>
+                                                <a href="@Url.Action("ShowProduct", new { page = Model.CurrentPage - 1 })" class="Previous">
+                                                    <i class="fa fa-angle-double-left"></i>
+                                                </a>
+                                            </li>
+                                        }
+
+                                        @for (int i = 1; i <= Model.TotalPages; i++)
+                                        {
+                                            <li>
+                                                <a href="@Url.Action("ShowProduct", new { page = i })" class="@(i == Model.CurrentPage ? "active" : "")">
+                                                    @i
+                                                </a>
+                                            </li>
+                                        }
+
+                                        @if (Model.CurrentPage < Model.TotalPages)
+                                        {
+                                            <li>
+                                                <a href="@Url.Action("ShowProduct", new { page = Model.CurrentPage + 1 })" class="Next">
+                                                    <i class="fa fa-angle-double-right"></i>
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- paginatoin-area end -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade modal-wrapper" id="exampleModalCenter">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                    <div class="modal-inner-area row">
+                        <div class="col-lg-6 col-md-6 col-sm-12">
+                            <div class="single-product-tab">
+                                <div class="zoomWrapper">
+                                    <div id="img-1" class="zoomWrapper single-zoom">
+                                        <a href="#">
+                                            <img id="zoom1" src="~/Layout/img/product/1.jpg" data-zoom-image="~/Layout/img/product/1.jpg" alt="big-1">
+                                        </a>
+                                    </div>
+                                    <div class="single-zoom-thumb">
+                                        <ul class="s-tab-zoom single-product-active owl-carousel" id="gallery_01">
+                                            <li>
+                                                <a href="#" class="elevatezoom-gallery active" data-update="" data-image="~/Layout/img/product/1.jpg" data-zoom-image="~/Layout/img/product/1.jpg"><img src="~/Layout/img/product/1.jpg" alt="zo-th-1"></a>
+                                            </li>
+                                            <li class="">
+                                                <a href="#" class="elevatezoom-gallery" data-image="~/Layout/img/product/2.jpg" data-zoom-image="~/Layout/img/product/2.jpg"><img src="~/Layout/img/product/2.jpg" alt="zo-th-2"></a>
+                                            </li>
+                                            <li class="">
+                                                <a href="#" class="elevatezoom-gallery" data-image="~/Layout/img/product/3.jpg" data-zoom-image="~/Layout/img/product/3.jpg"><img src="~/Layout/img/product/3.jpg" alt="ex-big-3"></a>
+                                            </li>
+                                            <li class="">
+                                                <a href="#" class="elevatezoom-gallery" data-image="~/Layout/img/product/4.jpg" data-zoom-image="~/Layout/img/product/4.jpg"><img src="~/Layout/img/product/4.jpg" alt="zo-th-4"></a>
+                                            </li>
+                                            <li class="">
+                                                <a href="#" class="elevatezoom-gallery" data-image="~/Layout/img/product/5.jpg" data-zoom-image="~/Layout/img/product/5.jpg"><img src="~/Layout/img/product/5.jpg" alt="zo-th-5"></a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-6 col-md-6 col-sm-12">
+                            <!-- product-thumbnail-content start -->
+                            <div class="quick-view-content">
+                                <div class="product-info">
+                                    <h2>لورم ایپسوم متن ساختگی</h2>
+                                    <div class="rating-box">
+                                        <ul class="rating d-flex">
+                                            <li><i class="ion-ios-star"></i></li>
+                                            <li><i class="ion-ios-star"></i></li>
+                                            <li><i class="ion-ios-star"></i></li>
+                                            <li><i class="ion-android-star-outline"></i></li>
+                                            <li><i class="ion-android-star-outline"></i></li>
+                                        </ul>
+                                    </div>
+                                    <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم</p>
+
+                                    <div class="price-box">
+                                        تومان</span>
+                                        <span class="old-price">price تومان</span>
+                                    </div>
+
+                                    <ul class="list-unstyled">
+                                        <li>برند: <a href="#">CompanyID</a></li>
+                                        <li>کد محصول: 254</li>
+                                        <li>امتیاز: 4.5</li>
+                                        <li>وضعیت: موجود</li>
+                                    </ul>
+
+                                    <div class="quick-add-to-cart">
+                                        <form class="modal-cart">
+                                            <div class="quantity">
+                                                <label>تعداد</label>
+                                                <div class="cart-plus-minus">
+                                                    <input type="number" value="1" min="0" step="1" class="input-box">
+                                                </div>
+                                            </div>
+                                            <button class="add-to-cart" type="submit">افزودن به سبد</button>
+                                            <ul class="wishlist-compare-btn">
+                                                <li><a class="wishlist" href="#"><i class="ion-heart"></i> افزودن به علاقه‌مندی‌ها</a></li>
+                                                <li><a class="compare" href="#"><i class="ion-arrow-swap"></i> مقایسه</a></li>
+                                            </ul>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- product-thumbnail-content end -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+
+<script>
+    document.querySelectorAll('.filter-group a').forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const categoryId = this.getAttribute('data-category-id');
+            if (categoryId) {
+                document.getElementById('categoryId').value = categoryId;
+                document.getElementById('categoryForm').submit();
+            }
+
+            const companyId = this.getAttribute('data-company-id');
+            if (companyId) {
+                document.getElementById('companyId').value = companyId;
+                document.getElementById('companyForm').submit();
+            }
+        });
+    });
+
+</script>

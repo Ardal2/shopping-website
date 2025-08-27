@@ -1,0 +1,74 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<WishlistItem>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<title>موبایل فروشی</title>
+<meta name="description" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="shortcut icon" type="image/png" href="~/Layout/img/favicon.png">
+<!-- all CSS hear -->
+<link rel="stylesheet" href="~/Layout/css/bootstrap.min.css">
+<link rel="stylesheet" href="~/Layout/css/font-awesome.min.css">
+<link rel="stylesheet" href="~/Layout/css/ionicons.min.css">
+<link rel="stylesheet" href="~/Layout/css/animate.css">
+<link rel="stylesheet" href="~/Layout/css/nice-select.css">
+<link rel="stylesheet" href="~/Layout/css/jquery-ui.css">
+<link rel="stylesheet" href="~/Layout/css/owl.carousel.min.css">
+<link rel="stylesheet" href="~/Layout/css/mainmenu.css">
+<link rel="stylesheet" href="~/Layout/css/style.css">
+<link rel="stylesheet" href="~/Layout/css/responsive.css">
+<script src="~/Layout/js/vendor/modernizr-2.8.3.min.js"></script>
+<div class="content-wraper ptb-60 bg-gray">
+	<div class="container">
+		<div class="row">
+			<div class="col-12">
+				<form action="#">
+					<div class=" table-content table-responsive">
+						<table class="table">
+							<thead>
+								<tr>
+									<th class="plantmore-product-remove">حذف</th>
+									<th class="plantmore-product-thumbnail">تصاویر</th>
+									<th class="cart-product-name">محصول</th>
+									<th class="plantmore-product-price">واحد قیمت</th>
+									<th class="plantmore-product-stock-status">وضعیت انبار</th>
+									<th class="plantmore-product-add-cart">افزودن به سبد</th>
+								</tr>
+							</thead>
+							@foreach (var i in Model)
+							{
+								<tbody>
+									<tr>
+										<td class="plantmore-product-remove"><a asp-action="RemoveFromWishlist" asp-controller="Cart" asp-route-id="@i.ID"><i class="fa fa-times"></i></a></td>
+										@foreach (var it in i.Product.productImages)
+										{
+											<td class="plantmore-product-thumbnail">
+												<a href="#">
+													@{
+														var firstImage = i.Product.productImages != null && i.Product.productImages.Any() ? i.Product.productImages.FirstOrDefault() : null;
+													}
+
+													<img src="@($"data:image/jpeg;base64,{Convert.ToBase64String(firstImage.ImgData)}")" />
+												</a>
+											</td>
+										}
+										<td class="plantmore-product-name"><a href="#">@i.Product.ProductName</a></td>
+										<td class="plantmore-product-price"><span class="amount">@i.Product.DiscountPrice</span></td>
+										<td class="plantmore-product-stock-status"><span class="in-stock">موجود در انبار</span></td>
+										<td class="plantmore-product-add-cart"><a asp-action="AddToCart" asp-controller="Cart" asp-route-id="@i.Product.ID">افزودن به سبد</a></td>
+									</tr>
+
+								</tbody>
+							}
+						</table>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+

@@ -1,0 +1,291 @@
+﻿@model List<CartItem>
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<title>موبایل فروشی</title>
+<meta name="description" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="shortcut icon" type="image/png" href="~/Layout/img/favicon.png">
+<!-- all CSS hear -->
+<link rel="stylesheet" href="~/Layout/css/bootstrap.min.css">
+<link rel="stylesheet" href="~/Layout/css/font-awesome.min.css">
+<link rel="stylesheet" href="~/Layout/css/ionicons.min.css">
+<link rel="stylesheet" href="~/Layout/css/animate.css">
+<link rel="stylesheet" href="~/Layout/css/nice-select.css">
+<link rel="stylesheet" href="~/Layout/css/jquery-ui.css">
+<link rel="stylesheet" href="~/Layout/css/owl.carousel.min.css">
+<link rel="stylesheet" href="~/Layout/css/mainmenu.css">
+<link rel="stylesheet" href="~/Layout/css/style.css">
+<link rel="stylesheet" href="~/Layout/css/responsive.css">
+<script src="~/Layout/js/vendor/modernizr-2.8.3.min.js"></script>
+<div class="content-wraper bg-gray">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <!-- coupon-area start -->
+                <div class="coupon-area">
+        @*             <div class="coupon-accordion">
+                        <h3>حساب کاربری دارید؟ <span id="showlogin" class="coupon">وارد حساب خود شوید</span></h3>
+                        <div id="checkout-login" class="coupon-content">
+                            <div class="coupon-info">
+                                <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است</p>
+                                <form action="#">
+                                    <p class="coupon-input form-row-first">
+                                        <label>نام کاربری یا ایمیل <span class="required">*</span></label>
+                                        <input type="text" name="email">
+                                    </p>
+                                    <p class="coupon-input form-row-last">
+                                        <label>رمز عبور <span class="required">*</span></label>
+                                        <input type="password" name="password">
+                                    </p>
+                                    <div class="clear"></div>
+                                    <p>
+                                        <button value="Login" name="login" class="button-login" type="submit">ورود</button>
+                                        <label><input type="checkbox" value="1"><span>به خاطر سپاری</span></label>
+                                    </p>
+                                    <p class="lost-password">
+                                        <a href="#">رمز عبور خود را فراموش کرده اید؟</a>
+                                    </p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="coupon-accordion">
+                        <h3>کد تخفیف دارید؟ <span id="showcoupon" class="coupon">برای وارد کردن کد تخفیف کلیک کنید</span></h3>
+                        <div id="checkout-coupon" class="coupon-content">
+                            <div class="coupon-info">
+                                <form action="#">
+                                    <p class="checkout-coupon">
+                                        <input type="text" placeholder="Coupon code">
+                                        <button value="Apply coupon" name="apply_coupon" class="button-apply-coupon" type="submit">لورم ایپسوم متن</button>
+                                    </p>
+                                </form>
+                            </div>
+                        </div>
+                    </div> *@
+                </div>
+                <!-- coupon-area end -->
+            </div>
+        </div>
+        <!-- checkout-area start -->
+        <div class="checkout-area">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="row">
+                        <div class="col-lg-6 col-sm-12">
+                            <form form asp-action="Shopcomfirm" asp-controller="Cart" method="post" enctype="multipart/form-data">
+                                <div class="checkbox-form">
+                                    <h3 class="shoping-checkboxt-title">جزئیات پرداخت</h3>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <p class="single-form-row">
+                                                <label>نام <span class="required">*</span></label>
+                                                <input  type="text" name="First name" >
+                                            </p>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <p class="single-form-row">
+                                                <label>نام کاربری یا ایمیل <span class="required">*</span></label>
+                                                <input type="text" name="Last name " >
+                                            </p>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <p class="single-form-row">
+                                                <label>نام شرکت</label>
+                                                <input type="text" name="email" >
+                                            </p>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <p class="single-form-row">
+                                                <label>استان</label>
+                                                <input type="text" name="email" >
+                                            </p>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <p class="single-form-row">
+                                                <label>آدرس  <span class="required">*</span></label>
+                                                <input type="text" name="address" >
+                                            </p>
+                                        </div>
+                                        
+                                        <div class="col-lg-12">
+                                            <p class="single-form-row">
+                                                <label>شهر / شهرستان <span class="required">*</span></label>
+                                                <input type="text" name="address" >
+                                            </p>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <p class="single-form-row">
+                                                <label>استان</label>
+                                                <input type="text" name="address">
+                                            </p>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <p class="single-form-row">
+                                                <label>کد پستی <span class="required">*</span></label>
+                                                <input type="text" name="address" >
+                                            </p>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <p class="single-form-row">
+                                                <label>تلفن</label>
+                                                <input type="text" name="address">
+                                            </p>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <p class="single-form-row">
+                                                <label>آدرس ایمیل <span class="required">*</span></label>
+                                                <input type="text" name="Email address ">
+                                            </p>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <div class="single-form-row checkout-area">
+                                                <label><input type="checkbox" id="chekout-box"> ساخت حساب کاربری؟</label>
+                                                <div class="account-create single-form-row">
+                                                    <label class="creat-pass">ایجاد رمز عبور حساب <span>*</span></label>
+                                                    <input type="password" class="input-text">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <div class="single-form-row">
+                                                <label id="chekout-box-2"><input type="checkbox"> ارسال به آدرسی دیگر؟</label>
+                                                <div class="ship-box-info">
+                                                    <div class="row">
+                                                        <div class="col-lg-6">
+                                                            <p class="single-form-row">
+                                                                <label>نام <span class="required">*</span></label>
+                                                                <input type="text" name="First name">
+                                                            </p>
+                                                        </div>
+                                                        <div class="col-lg-6">
+                                                            <p class="single-form-row">
+                                                                <label>نام کاربری یا ایمیل <span class="required">*</span></label>
+                                                                <input type="text" name="Last name ">
+                                                            </p>
+                                                        </div>
+                                                        <div class="col-lg-12">
+                                                            <p class="single-form-row">
+                                                                <label>نام شرکت</label>
+                                                                <input type="text" name="email">
+                                                            </p>
+                                                        </div>
+                                                        <div class="col-lg-12">
+                                                            <div class="single-form-row">
+                                                                <label>کشور <span class="required">*</span></label>
+                                                                <select class="nice-select wide" style="display: none;">
+                                                                    <option>انتخاب کشور ...</option>
+                                                                    <option>آلبانی</option>
+                                                                    <option>برزیل</option>
+                                                                    <option>آرژانتین</option>
+                                                                    <option>استرالیا</option>
+                                                                    <option>آذربایجان</option>
+                                                                    <option>بنگلادش</option>
+                                                                </select><div class="nice-select wide" tabindex="0"><span class="current">انتخاب کشور ...</span><ul class="list"><li data-value="انتخاب کشور ..." class="option selected">انتخاب کشور ...</li><li data-value="آلبانی" class="option">آلبانی</li><li data-value="برزیل" class="option">برزیل</li><li data-value="آرژانتین" class="option">آرژانتین</li><li data-value="استرالیا" class="option">استرالیا</li><li data-value="آذربایجان" class="option">آذربایجان</li><li data-value="بنگلادش" class="option">بنگلادش</li></ul></div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-12">
+                                                            <p class="single-form-row">
+                                                                <label>آدرس خیابان <span class="required">*</span></label>
+                                                                <input type="text" name="address">
+                                                            </p>
+                                                        </div>
+                                                        <div class="col-lg-12">
+                                                            <p class="single-form-row">
+                                                                <input type="text" name="address">
+                                                            </p>
+                                                        </div>
+                                                        <div class="col-lg-12">
+                                                            <p class="single-form-row">
+                                                                <label>شهر / شهرستان <span class="required">*</span></label>
+                                                                <input type="text" name="address">
+                                                            </p>
+                                                        </div>
+                                                        <div class="col-lg-12">
+                                                            <p class="single-form-row">
+                                                                <label>استان</label>
+                                                                <input type="text" name="address">
+                                                            </p>
+                                                        </div>
+                                                        <div class="col-lg-12">
+                                                            <p class="single-form-row">
+                                                                <label>کد پستی <span class="required">*</span></label>
+                                                                <input type="text" name="address">
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-12">
+                                            <p class="single-form-row">
+                                                <label>توضیحات سفارش</label>
+                                                <textarea cols="5" rows="2" class="checkout-mess"></textarea>
+                                            </p>
+                                        </div>
+                                        <button class="button-continue-payment" type="submit">ادامه پرداخت</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="col-lg-6 col-sm-12">
+                            <div class="checkout-review-order">
+                                <form action="#">
+                                    <h3 class="shoping-checkboxt-title">سفارش شما</h3>
+                                    <table class="checkout-review-order-table">
+                                        <thead>
+                                            <tr>
+                                                <th class="t-product-name">محصول</th>
+                                                <th class="product-total">جمع</th>
+                                            </tr>
+                                        </thead>
+                                        @if(Model!=null){
+                                       @foreach(var it in Model){
+                                        <tbody>
+                                            <tr class="cart_item">
+                                                <td class="t-product-name">لورم ایپسوم<strong class="product-quantity">× @it.Quantity</strong></td>
+                                                <td class="t-product-price"><span>@(it.Product.DiscountPrice*it.Quantity)</span></td>
+                                            </tr>
+                                        </tbody>
+                                            }
+                                        }
+                                        else
+                                        {
+                                     <p>محصولی وجود ندارد</p>
+                                        }
+                                        <tfoot>
+                                            <tr class="cart-subtotal">
+                                                <th>زیر مجموعه</th>
+                                                <td><span>$97.00</span></td>
+                                            </tr>
+                                            <tr class="shipping">
+                                                <th>حمل و نقل</th>
+                                                <td>ارسال رایگان</td>
+                                            </tr>
+                                            <tr class="order-total">
+                                                <th>جمع</th>
+                                                <td><strong><span>$97.00</span></strong></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                    <div class="checkout-payment">
+                                        <div class="payment_methods">
+                                            <p><label>پرداخت سریع PayPal <a href="#"><img src="~/Layout/~/Layout/img/icon/pp-acceptance-small.png" alt=""></a></label></p>
+                                            <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک</p>
+                                        </div>
+                                        
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- checkout-area end -->
+    </div>
+</div>

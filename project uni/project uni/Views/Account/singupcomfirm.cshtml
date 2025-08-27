@@ -1,0 +1,102 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model SingUpViewModels
+@{
+    ViewData["Title"] = "Index1";
+}
+
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<title>موبایل فروشی</title>
+<meta name="description" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="shortcut icon" type="image/png" href="~/Layout/img/favicon.png">
+<!-- all CSS hear -->
+<link rel="stylesheet" href="~/Layout/css/bootstrap.min.css">
+<link rel="stylesheet" href="~/Layout/css/font-awesome.min.css">
+<link rel="stylesheet" href="~/Layout/css/ionicons.min.css">
+<link rel="stylesheet" href="~/Layout/css/animate.css">
+<link rel="stylesheet" href="~/Layout/css/nice-select.css">
+<link rel="stylesheet" href="~/Layout/css/jquery-ui.css">
+<link rel="stylesheet" href="~/Layout/css/owl.carousel.min.css">
+<link rel="stylesheet" href="~/Layout/css/mainmenu.css">
+<link rel="stylesheet" href="~/Layout/css/style.css">
+<link rel="stylesheet" href="~/Layout/css/responsive.css">
+<script src="~/Layout/~/Layout/js/vendor/modernizr-2.8.3.min.~/Layout/js"></script>
+<div class="col-lg-6 col-md-6 col-sm-12">
+    <div class="customer-login-register">
+        <h3>ثبت نام</h3>
+
+        <div class="login-Register-info">
+
+            <form asp-action="singupcomfirm" asp-controller="Account">
+
+
+
+                <p class="coupon-input form-row-first">
+                    <label> نام کاربری <span class="required">*</span></label>
+                    <input type="text" asp-for="UserName">
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+                </p>
+
+                <p class="coupon-input form-row-first">
+                    <label> شماره تلفن همراه <span class="required">*</span></label>
+                    <input type="text" asp-for="PhoneNumber">
+                    <span class="example">
+                        (مثال:09122308000)
+                    </span>
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </p>
+
+                <p class="coupon-input form-row-first">
+                    <label> رمز عبور <span class="required">*</span></label>
+                    <input type="password" asp-for="Password">
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </p>
+                <p class="coupon-input form-row-last">
+                    <label>تکرار رمز عبور<span class="required">*</span></label>
+                    <input type="password" asp-for="RepeatPassword">
+                    <span asp-validation-for="RepeatPassword" class="text-danger"></span>
+                </p>
+                <div class="clear"></div>
+                <p>
+                    <button value="Login" name="login" class="button-login" type="submit">ثبت</button>
+                    @* <label><input type="checkbox" value="1"><span>به خاطر سپاری</span></label> *@
+                </p>
+            </form>
+            <!-- اضافه کردن نوار موفقیت به بالای فرم ثبت‌نام -->
+            <div id="success-bar" style="display: none; background-color: green; color: white; text-align: center; padding: 10px; margin-bottom: 10px;">
+                ثبت با موفقیت انجام شد!
+
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById("submit").addEventListener("click", function () {
+            // جلوگیری از ارسال فرم
+            event.preventDefault();
+
+            // نمایش نوار موفقیت
+            document.getElementById("success-bar").style.display = "block";
+
+            // بعد از 3 ثانیه فرم ارسال یا ری‌دایرکت به صفحه جدید انجام شود
+            setTimeout(function () {
+                // اینجا می‌توانید فرم را ارسال کنید یا به صفحه جدید منتقل شوید
+                // مثلا: document.getElementById("form-id").submit();
+                window.location.href = '/NextPage'; // به صفحه بعدی منتقل شود
+            }, 3000); // نمایش نوار به مدت 3 ثانیه
+        });
+    </script>
+    <!-- jquery -->
+    <script src="~/Layout/js/vendor/jquery-1.12.4.min.~/Layout/js"></script>
+    <!-- all plugins ~/Layout/js hear -->
+    <script src="~/Layout/js/popper.min.js"></script>
+    <script src="~/Layout/js/bootstrap.min.js"></script>
+    <script src="~/Layout/js/owl.carousel.min.js"></script>
+    <script src="~/Layout/js/jquery.mainmenu.js"></script>
+    <script src="~/Layout/js/ajax-email.js"></script>
+    <script src="~/Layout/js/plugins.js"></script>
+    <!-- main ~/Layout/js -->

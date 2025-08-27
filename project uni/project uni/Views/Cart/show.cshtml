@@ -1,0 +1,162 @@
+﻿  @model List<CartItem>
+@{
+    ViewData["Title"] = "Index";
+}
+
+
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<title>موبایل فروشی</title>
+<meta name="description" content="">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="shortcut icon" type="image/png" href="~/Layout/img/favicon.png">
+<!-- all CSS hear -->
+<link rel="stylesheet" href="~/Layout/css/bootstrap.min.css">
+<link rel="stylesheet" href="~/Layout/css/font-awesome.min.css">
+<link rel="stylesheet" href="~/Layout/css/ionicons.min.css">
+<link rel="stylesheet" href="~/Layout/css/animate.css">
+<link rel="stylesheet" href="~/Layout/css/nice-select.css">
+<link rel="stylesheet" href="~/Layout/css/jquery-ui.css">
+<link rel="stylesheet" href="~/Layout/css/owl.carousel.min.css">
+<link rel="stylesheet" href="~/Layout/css/mainmenu.css">
+<link rel="stylesheet" href="~/Layout/css/style.css">
+<link rel="stylesheet" href="~/Layout/css/responsive.css">
+<script src="~/Layout/js/vendor/modernizr-2.8.3.min.js"></script>
+<div class="content-wraper bg-gray">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <form asp-action="CreateOrder" asp-controller="Cart" method="post"  class="cart-table mt-60">
+                    
+                    <div class="table-content table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="plantmore-product-remove">حذف</th>
+                                    <th class="plantmore-product-thumbnail">تصاویر</th>
+                                    <th class="cart-product-name">محصول</th>
+                                    <th class="plantmore-product-price">واحد قیمت</th>
+                                    <th class="plantmore-product-quantity">تعداد</th>
+                                    <th class="plantmore-product-subtotal">جمع</th>
+                                </tr>
+                            </thead>
+                            @if (Model != null)
+                            {
+                                foreach (var i in Model)
+                                {
+                                    <tbody>
+                                        <tr>
+                                            <input type="hidden" id="ProductId_@i.ID" value="@i.ID" />
+                                            <td class="plantmore-product-remove">
+                                                <a asp-action="RemoveFromCart" asp-controller="Cart" asp-route-ProductID="@i.ID">
+                                                    <i class="fa fa-times"></i>
+                                                </a>
+                                            </td>
+                                            @if (i.Product.productImages != null && i.Product.productImages.Any())
+                                            {
+                                                var firstImage = i.Product.productImages.FirstOrDefault();
+                                                <td class="plantmore-product-thumbnail">
+                                                    <img src="@($"data:image/jpeg;base64,{Convert.ToBase64String(firstImage.ImgData)}")" />
+                                                </td>
+                                            }
+                                            <td class="plantmore-product-name"><a href="#">@i.Product.ProductName</a></td>
+                                            <td class="plantmore-product-price">
+                                                <span class="amount">@i.Product.DiscountPrice.ToString("F0") تومان</span>
+                                            </td>
+                                            <td class="plantmore-product-quantity">
+                                                <input type="number"
+                                                       id="ProductCount_@i.ID"
+                                                       min="1"
+                                                       value="@i.Quantity"
+                                                       data-cart-i-id="@i.ID"
+                                                       class="quantity-input" />
+                                            </td>
+                                            <td class="product-subtotal">
+                                                <span id="total-price_@i.ID" class="amount">
+                                                    @(i.Quantity * i.Product.DiscountPrice) تومان
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                }
+                            }
+                            else
+                            {
+                                <p>محصولی وجود ندارد</p>
+                            }
+                        </table>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="coupon-all">
+                                <div class="coupon">
+                                    <input id="coupon_code" class="input-text" name="coupon_code" value="" placeholder="کد تخفیف" type="text">
+                                    <input class="button" name="apply_coupon" value="اعمال کد تخفیف" type="submit">
+                                </div>
+                                @* <div class="coupon2">
+                                <input class="button" name="update_cart" value="به روز رسانی سبد" type="submit">
+                                </div> *@
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-5 ml-auto">
+                            <div class="cart-page-total">
+                                <h2>مجموع سبد</h2>
+
+                                <ul>
+                                    @foreach (var i in Model)
+                                    {
+                                        <li>  @i.Product.ProductName<span id="total-price">@(i.Product.DiscountPrice * i.Quantity)</span></li>
+                                    }
+                                    <li><p><strong>جمع کل:</strong> <span id="total-price">@Model.Sum(ci => ci.Quantity * ci.Product.DiscountPrice)</span> تومان</p></li>
+                                    </ul>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="coupon-all">
+                                    <input class="button" name="apply_coupon" value="پرداخت" type="submit">
+                                </div> 
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.querySelectorAll('.quantity-input').forEach(input => {
+        input.addEventListener('change', function () {
+            var cartItemId = this.getAttribute('data-cart-i-id');
+            var quantity = this.value;
+
+            if (quantity <= 0) {
+                alert("تعداد باید بزرگتر از صفر باشد.");
+                return;
+            }
+
+            // ارسال درخواست Ajax
+            fetch('/Cart/UpdateQuantityAjax', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                },
+                body: JSON.stringify({ cartItemId, quantity })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // به‌روزرسانی مجموع قیمت
+                        document.getElementById(`total-price_${cartItemId}`).textContent = data.totalPrice + " تومان";
+                    } else {
+                        alert("خطایی رخ داده است.");
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+        });
+    });
+</script>
+

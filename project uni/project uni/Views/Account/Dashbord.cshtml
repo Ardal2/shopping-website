@@ -1,0 +1,229 @@
+﻿@using project_uni.Areas.Identity.Data
+@model ApplicationUser
+@{
+    var orders = ViewData["Orders"] as List<Order>;
+}
+
+<style>
+    /* استایل دکمه و لیست */
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #f9f9f9;
+        min-width: 250px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+        padding: 10px;
+        border: 1px solid #ccc;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+    .dropdown-item {
+        padding: 8px 12px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f1f1f1;
+        }
+</style>
+
+ 
+<div class="content-wraper">
+    <div class="container">
+        <div class="account-dashboard mtb-60">
+            <div class="dashboard-upper-info">
+                <div class="row align-items-center no-gutters">
+                    <div class="col-lg-3 col-md-12">
+                        <div class="d-single-info">
+                            <p class="user-name">سلام <span>@Model.UserName</span></p>
+                            <p>(yourmail@info.com نیستید؟ <a asp-action="Logout" asp-controller="Account">خروج</a>)</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-12">
+                        <div class="d-single-info">
+                            <p>نیاز به راهنمایی دارید؟ ارتباط با پشتیبانی در.</p>
+                            <p>admin@devitems.com</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-12">
+                        <div class="d-single-info">
+                            <p>ارتباط با مدیریت </p>
+                            <p>support@yoursite.com</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-12">
+                        <div class="d-single-info text-lg-center">
+                            <a class="view-cart" asp-controller="Cart" asp-action="show"><i class="fa fa-cart-plus"></i>مشاهده سبد</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-lg-2">
+                    <!-- Nav tabs -->
+                    <ul class="nav flex-column dashboard-list" role="tablist">
+                        <li><a class="nav-link" data-toggle="tab" href="#dashboard">داشبورد</a></li>
+                        <li> <a class="nav-link" data-toggle="tab" href="#orders">سفارشات</a></li>
+                        <li><a class="nav-link" data-toggle="tab" href="#downloads">دریافت ها</a></li>
+                        <li><a class="nav-link" data-toggle="tab" href="#address">آدرس ها</a></li>
+                        <li><a class="nav-link active show" data-toggle="tab" href="#account-details">جزئیات حساب</a></li>
+                        @if (User.Identity.IsAuthenticated && Model.PhoneNumber == "09300553526"  )
+                        {
+                            <li><a asp-action="AddProduct" asp-controller="Shop">افزودن محصولات</a></li>
+                        }
+                        <li><a class="nav-link" asp-action="Logout" asp-controller="Account">خروج</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-12 col-lg-10">
+                    <!-- Tab panes -->
+                    <div class="tab-content dashboard-content">
+                        <div id="dashboard" class="tab-pane fade">
+                            <h3>داشبورد </h3>
+                            <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با <a href="#">لورم ایپسوم متن</a>لورم ایپسوم متن <a href="#">لورم ایپسوم متن ساختگی با تولید</a> لورم <a href="#">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم</a></p>
+                        </div>
+                        <div id="orders" class="tab-pane fade">
+                            <h3>سفارشات</h3>
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>سفارش</th>
+                                            <th>تاریخ</th>
+                                            <th>وضعیت</th>
+                                            <th>جمع</th>
+                                            <th>عملیات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach(var it in orders){
+                                        <tr>
+                                            <td></td>
+                                            <td>@it.OrderDate</td>
+                                            <td>در حال پردازش</td>
+                                                <td>@it.TotalPrice.ToString("F0") تومان </td>
+
+                                                <td>
+                                                    <!-- ساختار دراپ‌داون -->
+                                                    <div class="dropdown">
+                                                        <button class="btn-link">مشاهده</button>
+                                                        <div class="dropdown-content">
+                                                            @foreach (var item in it.OrderItems)
+                                                            {
+                                                                <div class="dropdown-item">
+                                                                    محصول: @item.Product.ProductName <br>
+                                                                    تعداد: @item.Quantity <br>
+                                                                    قیمت: @item.Price.ToString("F0")
+                                                                </div>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                
+                                            </tr>
+                                           
+                                       
+                                            
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div id="downloads" class="tab-pane fade">
+                            <h3>دریافت ها</h3>
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>محصول</th>
+                                            <th>دریافت ها</th>
+                                            <th>انقضا</th>
+                                            <th>دریافت</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>لورم ایپسوم متن ساختگی با تولید سادگی</td>
+                                            <td>10 تیر 1397</td>
+                                            <td>هرگز</td>
+                                            <td><a class="view" href="#">دریافت فایل</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>لورم ایپسوم متن ساختگی با تولید سادگی</td>
+                                            <td>11 مرداد 1397</td>
+                                            <td>هرگز</td>
+                                            <td><a class="view" href="#">دریافت فایل</a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div id="address" class="tab-pane">
+                            <p>آدرس های زیر به صورت پیش فرض در صفحه سفارش شما استفاده خواهند شد.</p>
+                            <h4 class="billing-address">آدرس صورت حساب</h4>
+                            <a class="view" href="#">ویرایش</a>
+                            <p>جان اسنو</p>
+                            <p>تبریز، خیابان 17 شهریور، جنب بانک صادرات، پلاک 689، طبقه 78، واحد 34</p>
+                        </div>
+                        <div id="account-details" class="tab-pane fade active show">
+                            <h3>جزئیات حساب </h3>
+                            <div class="login">
+                                <div class="login-form-container">
+                                    <div class="account-login-form">
+                                        <form action="#">
+                                            <p>حساب کاربری دارید؟ <a href="#">وارد شوید!</a></p>
+                                            <br>
+                                            <label>جنسیت</label>
+                                            <div class="input-radio">
+                                                <label class="custom-radio"><input name="id_gender" value="1" type="radio"> آقا</label>
+                                                <span>&nbsp;&nbsp;&nbsp;</span>
+                                                <label class="custom-radio"><input name="id_gender" value="1" type="radio"> خانم</label>
+                                            </div>
+                                            <label>نام</label>
+                                            <input name="first-name" type="text" value="@Model.Name" >
+                                            <label>نام خانوادگی</label>
+                                            <input name="last-name" type="text">
+                                            <label>ایمیل</label>
+                                            <input name="email-name" type="text">
+                                            <label>رمز عبور</label>
+                                            <input name="user-password" type="password">
+                                            <label>تاریخ تولد</label>
+                                            <input name="birthday" value="" placeholder="MM/DD/YYYY" type="text">
+                                            <span class="example">
+                                                (مثال: 1397/05/26)
+                                            </span>
+                                            <span class="custom-checkbox">
+                                                <input name="optin" value="1" type="checkbox" id="sample1">
+                                                <label for="sample1">دریافت پیشنهادات ویژه</label>
+                                            </span>
+                                            <span class="custom-checkbox">
+                                                <input name="newsletter" value="1" type="checkbox" id="sample2">
+                                                <label for="sample2">عضویت در خبرنامه ما<br><em>امکان لغو عضویت هر لحظه برای شما مقدور است</em></label>
+                                            </span>
+                                            <div class="button-box">
+                                                <button type="submit" class="default-btn">ذخیره</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+ 

@@ -1,0 +1,929 @@
+﻿@using Microsoft.AspNetCore.Authorization;
+@using Microsoft.AspNetCore.Identity;
+@using Microsoft.AspNetCore.Mvc;
+@using Microsoft.EntityFrameworkCore;
+@using System.Collections.Generic;
+@using project_uni.Areas.Identity.Data;
+@using project_uni.Data;
+@using project_uni.Models;
+@using project_uni.ViewsModels;
+<!DOCTYPE html>
+
+
+<html class="no-~/Layout/js" lang="fa">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>موبایل فروشی</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">	
+        <!-- Place favicon.ico in the root directory -->
+	    <link rel="shortcut icon" type="image/png" href="~/Layout/img/favicon.png">	
+		<!-- all CSS hear -->		
+        <link rel="stylesheet" href="~/Layout/css/bootstrap.min.css">
+        <link rel="stylesheet" href="~/Layout/css/font-awesome.min.css">
+        <link rel="stylesheet" href="~/Layout/css/ionicons.min.css">
+        <link rel="stylesheet" href="~/Layout/css/animate.css">
+        <link rel="stylesheet" href="~/Layout/css/nice-select.css">
+        <link rel="stylesheet" href="~/Layout/css/jquery-ui.css">
+        <link rel="stylesheet" href="~/Layout/css/owl.carousel.min.css">
+        <link rel="stylesheet" href="~/Layout/css/mainmenu.css">
+        <link rel="stylesheet" href="~/Layout/css/style.css">
+        <link rel="stylesheet" href="~/Layout/css/responsive.css">	
+        <script src="~/Layout/js/vendor/modernizr-2.8.3.min.~/Layout/js"></script>
+    </head>
+    <body>
+        @Html.Partial("Alerts")
+    <form method="post">
+        @Html.AntiForgeryToken()
+    </form>
+    @inject UserManager<ApplicationUser> userManager
+    @inject project_uniDB uni;
+    @{
+        ApplicationUser user = null;
+    }
+    @if (User.Identity.IsAuthenticated == true)
+    {
+        user = await userManager.FindByNameAsync(User.Identity.Name);
+    }
+        <!--[if lt IE 8]>
+            <p class="browserupgrade">مرورگر شما <strong>قدیمی</strong> است. لطفا مرورگر خود را <a href="http://browsehappy.com/">به روز رسانی نمایید</a> تا تجربه بهتری داشته باشید. با تشکر</p>
+        <![endif]-->
+        <!-- Add your application content here -->
+        
+        <div class="wrapper home-3">
+            <header>
+                <!-- header-area start -->
+                <div class="header-area bg-black">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-3">
+                                <!-- logo start -->
+                                <div class="logo">
+                                    <a href="index.html"><img src="~/Layout/img/logo/logo-3.png" alt=""></a>
+                                </div>
+                                <!-- logo end -->
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <!-- top-search-area start -->
+                                <div class="top-search-area shearch-three">
+                                    <div class="search-categories">
+                                        <form action="#">
+                                            <div class="search-form-input">
+                                                <select id="select" name="select" class="nice-select">
+                                                    <option value="">تمامی دسته ها</option>
+                                                    <option value="12">بدون دسته</option>
+                                                    <option value="22">لوازم الکترونیکی</option>
+                                                    <option value="26">لوازم جانبی</option>
+                                                    <option value="27">کابل HDMI</option>
+                                                    <option value="28">هدفون</option>
+                                                    <option value="29">کیبورد</option>
+                                                    <option value="23">ماوس</option>
+                                                    <option value="30">لپ تاپ و تبلت</option>
+                                                    <option value="31">لپ تاپ</option>
+                                                    <option value="31">مک بوک</option>
+                                                    <option value="31">گوشی هوشمند</option>
+                                                    <option value="31">تبلت ها</option>
+                                                    <option value="32">صوتی و تصویری</option>
+                                                    <option value="33">تقویت کننده</option>
+                                                    <option value="24">تلویزیون هوشمند</option>
+                                                    <option value="34">اسپیکر</option>
+                                                    <option value="35">تلویزیون</option>
+                                                    <option value="36">مد و جواهرات</option>
+                                                    <option value="37">لوازم جانبی</option>
+                                                    <option value="25">حلقه ها</option>
+                                                    <option value="38">ساعت ها</option>
+                                                </select>
+                                                <input type="text" placeholder="جستجوی محصول ...">
+                                                <button class="top-search-btn" type="submit"><i class="ion-ios-search-strong"></i></button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                                <!-- top-search-area end -->
+                            </div>
+                            <div class="col-lg-3 col-md-3">
+                                <!-- header-cart-box start -->
+                                <div class="header-cart-box">
+                                    <!-- setting-account start -->
+                                    <div class="setting-account">
+                                        <div class="btn-group">
+                                           
+                                            @if (User.Identity.IsAuthenticated)
+                                        {
+                                            <button class="btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                @user.UserName <i class="fa fa-angle-down"></i>
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button class="btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                حساب کاربری <i class="fa fa-angle-down"></i>
+                                            </button>
+                                        }
+                                        <div class="dropdown-menu">
+
+                                                <ul>
+                                                @if (User.Identity.IsAuthenticated)
+                                                {
+                                                    <li><a asp-action="Dashbord" asp-controller="Account">حساب کاربری</a></li>
+                                                    <li><a asp-action="Logout" asp-controller="Account">خروج</a></li>
+                                                }
+                                                else{
+                                                <li><a asp-action="singup" asp-controller="Account">ثبت نام</a></li>
+                                                    <li><a asp-action="singin" asp-controller="Account">ورود</a></li>
+                                                
+                                                }
+
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- setting-account end -->
+                                    <!-- top-shopoing-cart start -->
+                                    <div id="top-shopoing-cart" class="btn-group">
+                                    <button class="btn-link shopping-cart home-three dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <i class="ion-ios-cart"></i>
+
+
+                                    </button>
+                                    <a asp-action="show" asp-controller="Cart" class="top-cart-total">
+
+                                        سبد خرید
+                                    </a>
+                                        
+                                                
+                                                    
+                                                        
+                                                        
+                                                    
+                                               
+                                           
+                                        </div>
+                                  </div>
+                                    <!-- top-shopoing-cart end -->
+                                </div>
+                                <!-- header-cart-box end -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- header-area end -->
+                
+                <!-- main-menu-area start -->
+                <div class="main-menu-area sticky-header border--top bg-black">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-3 d-none d-lg-block">
+                                <div class="all-categories-menu-area categories-style-three">
+                                    <div class="categories-toggler-menu togoler-style-3">
+                                        <i class="icon-left ion-navicon-round"></i>
+                                        <span> تمامی دسته ها </span>
+                                        <i class="icon-right ion-android-arrow-dropdown"></i>
+                                    </div> 
+                                    <div class="vertical-menu-list">
+                                        <ul>
+                                            <li class="has-sub"><a href="#">کتاب و مجله <span><i class="fa fa-angle-left"></i></span></a>
+                                                <ul class="right-sub-menu">
+                                                    <li class="has-sub"><a href="#">چکمه ها <span><i class="fa fa-angle-left"></i></span></a>
+                                                        <ul class="right-threed-sub">
+                                                            <li><a href="#">پیراهن</a></li>
+                                                            <li><a href="#">عرق گیر</a></li>
+                                                            <li><a href="#">جلیقه</a></li>
+                                                            <li><a href="#">قلم</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    <li class="has-sub"><a href="#">حلقه ها <span><i class="fa fa-angle-left"></i></span></a>
+                                                        <ul class="right-threed-sub">
+                                                            <li><a href="#">روزانه</a></li>
+                                                            <li><a href="#">چینی</a></li>
+                                                            <li><a href="#">پیاده روی</a></li>
+                                                            <li><a href="#">سفارشی</a></li>
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li class="has-sub"><a href="#">فیلم، موزیک و بازی <span><i class="fa fa-angle-left"></i></span></a>
+                                                <ul class="right-mega-menu">
+                                                    <li><a href="#">دوربین</a>
+                                                        <ul>
+                                                            <li><a href="#">آستین بلند</a></li>
+                                                            <li><a href="#">آستین کوتاه مجلسی</a></li>
+                                                            <li><a href="#">آستین کوتاه</a></li>
+                                                            <li><a href="#">بدون آستین</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    <li><a href="#">هدفون</a>
+                                                        <ul>
+                                                            <li><a href="#">پیراهن</a></li>
+                                                            <li><a href="#">کت و ژاکت</a></li>
+                                                            <li><a href="#">عرق گیر</a></li>
+                                                            <li><a href="#">تاپ و تی شرت</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    <li><a href="#">موبایل</a>
+                                                        <ul>
+                                                            <li><a href="#">تی شرت گرافیکی</a></li>
+                                                            <li><a href="#">پیراهن</a></li>
+                                                            <li><a href="#">آستین کوتاه مجلسی</a></li>
+                                                            <li><a href="#">بدون آستین</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    <li><a href="#">تبلت و لوازم جانبی</a>
+                                                        <ul>
+                                                            <li><a href="#">پیراهن</a></li>
+                                                            <li><a href="#">عرق گیر</a></li>
+                                                            <li><a href="#">جلیقه</a></li>
+                                                            <li><a href="#">قلم</a></li>
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li class="has-sub"><a href="#">الکترونیک، کامپیوتر و اداری <span><i class="fa fa-angle-left"></i></span></a>
+                                                <ul class="right-mega-menu">
+                                                    <li><a href="#">لپ تاپ و کامپیوتر</a>
+                                                        <ul>
+                                                            <li><a href="#">لوازم جانبی</a></li>
+                                                            <li><a href="#">کامپیوتر و تبلت</a></li>
+                                                            <li><a href="#">درایو ذخیره سازی</a></li>
+                                                            <li><a href="#">مانیتور</a></li>
+                                                            <li><a href="#">ابزار شبکه</a></li>
+                                                            <li><a href="#">پرینتر و جوهر</a></li>
+                                                            <li><a href="#">نرم افزار</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    <li><a href="#">لوازم الکترونیکی</a>
+                                                        <ul>
+                                                            <li><a href="#">اسپیکر بی سیم</a></li>
+                                                            <li><a href="#">دوربین، عکس و فیلم</a></li>
+                                                            <li><a href="#">تلفن همراه و لوازم جانبی</a></li>
+                                                            <li><a href="#">هدفون</a></li>
+                                                            <li><a href="#">سینمای خانگی</a></li>
+                                                            <li><a href="#">تلویزیون و ویدئو</a></li>
+                                                            <li><a href="#">بازی های ویدیویی</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    <li class="menu-banner-image">
+                                                        <a href="shop.html"><img src="~/Layout/img/banner/img-static-menu.jpg" alt=""></a>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li class="has-sub"><a href="#">خانه، باغچه، حیوانات و ابزار <span><i class="fa fa-angle-left"></i></span></a>
+                                                <ul class="right-mega-menu">
+                                                    <li><a href="#">مخلوط کن ها</a>
+                                                        <ul>
+                                                            <li><a href="#">تی شرت گرافیکی</a></li>
+                                                            <li><a href="#">پیراهن</a></li>
+                                                            <li><a href="#">آستین کوتاه مجلسی</a></li>
+                                                            <li><a href="#">بدون آستین</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    <li><a href="#">مخلوط کن الکتریکی</a>
+                                                        <ul>
+                                                            <li><a href="#">پیراهن</a></li>
+                                                            <li><a href="#">کت و ژاکت</a></li>
+                                                            <li><a href="#">عرق گیر</a></li>
+                                                            <li><a href="#">تاپ و تی شرت</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    <li><a href="#">پردازش غذا</a>
+                                                        <ul>
+                                                            <li><a href="#">پیراهن</a></li>
+                                                            <li><a href="#">عرق گیر</a></li>
+                                                            <li><a href="#">جلیقه</a></li>
+                                                            <li><a href="#">قلم</a></li>
+                                                        </ul>
+
+                                                    </li>
+                                                    <li><a href="#">تاپ و تی شرت</a>
+                                                        <ul>
+                                                            <li><a href="#">تی شرت گرافیکی</a></li>
+                                                            <li><a href="#">پیراهن</a></li>
+                                                            <li><a href="#">آستین کوتاه مجلسی</a></li>
+                                                            <li><a href="#">بدون آستین</a></li>
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li class="has-sub"><a href="#">غذا و مواد غذایی <span><i class="fa fa-angle-left"></i></span></a>
+                                                <ul class="right-sub-menu">
+                                                    <li class="has-sub"><a href="#">ماهی تابه ها  <span><i class="fa fa-angle-left"></i></span></a>
+                                                        <ul class="right-threed-sub">
+                                                            <li><a href="#">روزانه</a></li>
+                                                            <li><a href="#">چینی</a></li>
+                                                            <li><a href="#">پیاده روی</a></li>
+                                                            <li><a href="#">سفارشی</a></li>
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li><a href="#">زیبایی، سلامت و خانه‌داری</a></li>
+                                            <li><a href="#">اسباب بازی و کودکان</a></li>
+                                            <li><a href="#">مد و جواهرات</a></li>
+                                            <li><a href="#">صنایع دستی</a></li>
+                                            <li><a href="#">ورزش و گردش</a></li>
+                                            <li class="hide-child"><a href="shop.html">مبلمان</a></li>
+                                            <li class="categories-more-less ">
+                                                <a class="more-default"><span class="c-more"></span>+ آیتم های بیشتر</a>
+                                                <a class="less-show"><span class="c-more"></span>- بستن آیتم ها</a>
+                                            </li>
+
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="main-menu menu-style-3 d-none d-lg-block">
+                                    <nav>
+                                        <ul>
+                                        <li><a asp-action="Index" asp-controller="Home">خانه</a>
+                                            <li><a>صفحات</a>
+                                                <ul class="dorpdown-menu">
+                                                <li><a href="Account/my">حساب کاربری</a></li>
+                                                <li><a href="frequently-question.html">سوالات متداول</a></li>
+                                                <li><a href="Account/Index">ورود و ثبت نام</a></li>
+                                                <li><a asp-action="wishlist" asp-controller="Cart">علاقه مندی ها</a></li>
+                                                </ul>
+                                            </li>
+                              
+                                        <li><a asp-action="ShowProduct" asp-controller="Shop">فروشگاه</a></li>
+                                        <li><a href="about.html">درباره ما</a></li>
+                                        <li><a href="contact.html">تماس با ما</a></li>
+                                            @* <li><a href="shop.html">صفحات</a>
+                                                <ul class="mega-menu">
+                                                    <li><a href="#"></a>
+                                                        <ul>
+                                                            <li><a href="my-account.html">حساب کاربری</a></li>
+                                                            <li><a href="frequently-question.html">سوالات متداول</a></li>
+                                                            <li><a href="Account/Index">ورود و ثبت نام</a></li>
+                                                            <li><a href="Cart/Index2">علاقه مندی ها</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    @* <li><a href="#">ستون دو</a>
+                                                        <ul>
+                                                            <li><a href="blog-right.html">بلاگ با نواری کناری راست</a></li>
+                                                            <li><a href="blog.html">بلاگ با نوار کناری چپ</a></li>
+                                                            <li><a href="blog-fullwidth.html">بلاگ تمام عرض</a></li>
+                                                            <li><a href="blog-details.html">جزئیات بلاگ</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    <li><a href="#">ستون سه</a>
+                                                        <ul>
+                                                            <li><a href="shop.html">فروشگاه با نوار کناری راست</a></li>
+                                                            <li><a href="shop-left.html">فروشگاه با نوار کناری چپ</a></li>
+                                                            <li><a href="shop-fullwidth.html">فروشگاه تمام عرض</a></li>
+                                                            <li><a href="wishlist.html">علاقه‌مندی‌ها</a></li>
+                                                        </ul>
+                                                    </li> *@
+                                                </ul>
+                                            </li> 
+                                            
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                            <div class="col-lg-3">
+                                <div class="top-box-lang top-box-lang-3 text-right">
+                                    <ul>
+                                      @*   <li class="currency">
+                                            <div class="btn-group">
+                                                <button class="btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                   $ دلار آمریکا <i class="fa fa-angle-down"></i>
+                                                </button>
+                                                <div class="dropdown-menu">
+                                                    <ul>
+                                                       <li><a href="#">€ یورو</a></li>
+                                                       <li><a href="#">£ پوند</a></li>
+                                                       <li><a href="#">$ دلار آمریکا</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </li> *@
+                                        @* <li class="language">
+                                            <div class="btn-group">
+                                                <button class="btn-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                  <img src="~/Layout/img/icon/en-gb.png" alt=""> انگلیسی <i class="fa fa-angle-down"></i>
+                                                </button>
+                                                <div class="dropdown-menu">
+                                                    <ul>
+                                                       <li><a href="#"><img src="~/Layout/img/icon/en-gb.png" alt=""> انگلیسی</a></li>
+                                                       <li><a href="#"><img src="~/Layout/img/icon/de-de.png" alt=""> آلمانی</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </li> *@
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Mobile Menu Area Start -->
+                        <div class="mobile-menu-area d-block d-lg-none">
+                            <div class="mobile-menu">
+                                <nav id="mobile-menu-active">
+                                    <ul>
+                                        <li><a href="index.html">خانه</a>
+                                            <ul>
+                                                <li><a href="index.html">صفحه خانه 1</a></li>
+                                                <li><a href="index-2.html">صفحه خانه 2</a></li>
+                                                <li><a href="index-3.html">صفحه خانه 3</a></li>
+                                                <li><a href="index-4.html">صفحه خانه 4</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="shop.html">صفحات</a>
+                                            <ul>
+                                                <li><a href="#">ستون یک</a>
+                                                    <ul>
+                                                        <li><a href="my-account.html">حساب کاربری</a></li>
+                                                        <li><a href="frequently-question.html">سوالات متداول</a></li>
+                                                        <li><a href="login-register.html">ورود و ثبت نام</a></li>
+                                                        <li><a href="error404.html">خطای 404</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li><a href="#">ستون دو</a>
+                                                    <ul>
+                                                        <li><a href="blog-right.html">بلاگ با نواری کناری راست</a></li>
+                                                        <li><a href="blog.html">بلاگ با نوار کناری چپ</a></li>
+                                                        <li><a href="blog-fullwidth.html">بلاگ تمام عرض</a></li>
+                                                        <li><a href="blog-details.html">جزئیات بلاگ</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li><a href="#">ستون سه</a>
+                                                    <ul>
+                                                        <li><a href="shop.html">فروشگاه با نوار کناری راست</a></li>
+                                                        <li><a href="shop-left.html">فروشگاه با نوار کناری چپ</a></li>
+                                                        <li><a href="shop-fullwidth.html">فروشگاه تمام عرض</a></li>
+                                                        <li><a href="wishlist.html">علاقه‌مندی‌ها</a></li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="blog.html">بلاگ</a></li>
+                                        <li><a href="shop.html">فروشگاه</a></li>
+                                        <li><a href="about.html">درباره ما</a></li>
+                                        <li><a href="contact.html">تماس با ما</a></li>
+                                    </ul>
+                                </nav>							
+                            </div>
+                        </div>
+                        <!-- Mobile Menu Area End -->
+                    </div>
+                </div> 
+                <!-- main-menu-area end -->
+                
+                <!-- mobile-categorei-menu start -->
+                <div class="bg-black mpb-30">
+                <div class="container d-block d-lg-none ">
+                    <div class="vertical-menu">
+                        <span class="categorie-title mobile-categorei-menu">تمامی دسته ها</span>
+                        <nav>  
+                            <div class="category-menu sidebar-menu sidbar-style mobile-categorei-menu-list menu-hidden " id="cate-mobile-toggle">
+                                <ul>
+                                    <li class="has-sub"><a href="#">کتاب و مجله </a>
+                                        <ul class="category-sub">
+                                            <li class="has-sub"><a href="shop.html">چکمه ها</a>
+                                                <ul class="category-sub">
+                                                    <li><a href="shop.html">پیراهن</a></li>
+                                                    <li><a href="shop.html">عرق گیر</a></li>
+                                                    <li><a href="shop.html">جلیقه</a></li>
+                                                    <li><a href="shop.html">قلم</a></li>
+                                                </ul>
+                                            </li>
+                                            <li class="has-sub"><a href="shop.html">حلقه ها</a>
+                                                <ul class="category-sub">
+                                                    <li><a href="shop.html">روزانه</a></li>
+                                                    <li><a href="shop.html">چینی </a></li>
+                                                    <li><a href="shop.html">پیاده روی</a></li>
+                                                    <li><a href="shop.html">سفارشی</a></li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                        <!-- category submenu end-->
+                                    </li>
+                                    <li class="has-sub"><a href="#">فیلم، موزیک و بازی </a>
+                                        <ul class="category-sub">
+                                            <li class="menu-tile">دوربین</li>
+                                            <li><a href="shop.html">آستین بلند</a></li>
+                                            <li><a href="shop.html">آستین کوتاه مجلسی</a></li>
+                                            <li><a href="shop.html">آستین کوتاه</a></li>
+                                            <li><a href="shop.html">بدون آستین</a></li>
+                                        </ul>
+                                        <!-- category submenu end-->
+                                    </li>
+                                    <li class="has-sub"><a href="#">هدفون</a>
+                                        <ul class="category-sub">
+                                            <li><a href="shop.html">پیراهن</a></li>
+                                            <li><a href="shop.html">کت و ژاکت</a></li>
+                                            <li><a href="shop.html">عرق گیر</a></li>
+                                            <li><a href="shop.html">لورم ایپسوم متن</a></li>
+                                        </ul>
+                                        <!-- category submenu end-->
+                                    </li>
+                                    <li class="has-sub"><a href="#">موبایل</a>
+                                        <ul class="category-sub">
+                                            <li><a href="shop.html">موبایل</a></li>
+                                            <li><a href="shop.html">تی شرت گرافیکی</a></li>
+                                            <li><a href="shop.html">پیراهن</a></li>
+                                            <li><a href="shop.html">آستین کوتاه مجلسی</a></li>
+                                            <li><a href="shop.html">بدون آستین</a></li>
+                                        </ul>
+                                        <!-- category submenu end-->
+                                    </li>
+                                    <li class="has-sub"><a href="#">تبلت و لوازم جانبی</a>
+                                        <ul class="category-sub">
+                                            <li><a href="shop.html">پیراهن</a></li>
+                                            <li><a href="shop.html">عرق گیر</a></li>
+                                            <li><a href="shop.html">جلیقه</a></li>
+                                            <li><a href="shop.html">قلم</a></li>
+                                        </ul>
+                                        <!-- category submenu end-->
+                                    </li>
+                                    <li class="has-sub"><a href="#">خانه، باغچه، حیوانات و ابزار </a> 
+                                        <ul class="category-sub">
+                                            <li class="has-sub"><a href="shop.html">چکمه ها</a>
+                                                <ul class="category-sub">
+                                                    <li><a href="shop.html">پیراهن</a></li>
+                                                    <li><a href="shop.html">عرق گیر</a></li>
+                                                    <li><a href="shop.html">جلیقه</a></li>
+                                                    <li><a href="shop.html">قلم</a></li>
+                                                </ul>
+                                            </li>
+                                            <li class="has-sub"><a href="shop.html">حلقه ها</a>
+                                                <ul class="category-sub">
+                                                    <li><a href="shop.html">روزانه</a></li>
+                                                    <li><a href="shop.html">چینی </a></li>
+                                                    <li><a href="shop.html">پیاده روی</a></li>
+                                                    <li><a href="shop.html">سفارشی</a></li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                        <!-- category submenu end-->
+                                    </li>
+                                    <li><a href="#">مد و جواهرات</a></li>
+                                    <li><a href="#">ورزش و گردش</a></li>
+                                </ul>
+                            </div>
+                            <!-- category-menu-end -->
+                        </nav>
+                    </div>
+                </div>
+                </div>
+                <!-- mobile-categorei-menu end -->
+
+            </header>
+
+        @RenderBody()
+            
+            <footer>
+                <!-- about-corporate-area start -->
+               
+                <!-- about-corporate-area end -->
+                
+                <!-- footer-top start -->
+           <figure>
+        
+        <figcaption style="margin-right:30%">----------------------------------------------------------------------------------------------------------------</figcaption>        
+   </figure>
+                <div class="footer-top">
+                    <div class="container">
+                        <div class="row">
+                             <div class="col-lg-3 col-md-6">
+                                <div class="footer-title">
+                                    <h5>اطلاعات تماس</h5>
+                                </div>
+                                <div class="footer-content">
+                                    <p class="des">از طریق راه های ارتباطی زیر با ما در ارتباط باشید</p>
+                                    <ul class="footer-contact">
+                                        <li class="adress"> <i class="ion-ios-location"></i> <p>تبریز، خیابان ولیعصر، جنب بانک ملت، پلاک 896، طبقه 89</p> </li>
+                                        <li class="phone"><i class="ion-ios-telephone"></i> <p><span class="ltr_text">+123 456 789 ، +123 456 678</span></p></li>
+                                        <li class="email"><i class="ion-android-mail"></i> <p>support@example.com</p></li>
+                                    </ul>
+                                </div>
+                            </div> 
+                             @* <div class="col-lg-3 col-md-6">
+                                <div class="footer-title">
+                                    <h5>از بلاگ ما</h5>
+                                </div>
+                                <div class="home-blog">
+                                    <div class="articles-cont-active owl-carousel">
+                                        <div class="articles-container">
+                                            <div class="articles-inner">
+                                                <div class="articles-image">
+                                                    <a href="blog-details.html">
+                                                        <img src="~/Layout/img/blog/s-1.jpg" alt="">
+                                                    </a>
+                                                </div>
+                                                <div class="aritcles-content">
+                                                    <a href="blog-details.html">لورم ایپسوم متن ساختگی با تولید</a>
+                                                    <div class="articles-date">تیر <span>03</span></div>
+                                                </div>												
+                                            </div>
+                                            <div class="articles-inner">
+                                                <div class="articles-image">
+                                                    <a href="blog-details.html">
+                                                        <img src="~/Layout/img/blog/s-2.jpg" alt="">
+                                                    </a>
+                                                </div>
+                                                <div class="aritcles-content">
+                                                    <a href="blog-details.html">لورم ایپسوم متن ساختگی با تولید</a>
+                                                    <div class="articles-date">تیر <span>10</span></div>
+                                                </div>												
+                                            </div>
+                                        </div>
+                                        <div class="articles-container">
+                                            <div class="articles-inner">
+                                                <div class="articles-image">
+                                                    <a href="blog-details.html">
+                                                        <img src="~/Layout/img/blog/s-1.jpg" alt="">
+                                                    </a>
+                                                </div>
+                                                <div class="aritcles-content">
+                                                    <a href="blog-details.html">لورم ایپسوم متن ساختگی با تولید</a>
+                                                    <div class="articles-date">تیر <span>03</span></div>
+                                                </div>												
+                                            </div>
+                                            <div class="articles-inner">
+                                                <div class="articles-image">
+                                                    <a href="blog-details.html">
+                                                        <img src="~/Layout/img/blog/s-2.jpg" alt="">
+                                                    </a>
+                                                </div>
+                                                <div class="aritcles-content">
+                                                    <a href="blog-details.html">لورم ایپسوم متن ساختگی با تولید</a>
+                                                    <div class="articles-date">تیر <span>10</span></div>
+                                                </div>												
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>  *@
+                            <div class="col-lg-2 col-md-4 col-item-mg">
+                                <div class="footer-title">
+                                    <h5>اطلاعات</h5>
+                                </div>
+                                <div class="footer-content">
+                                    <ul class="footer-list">
+                                        <li><a href="#">درباره ما</a></li>
+                                        <li><a href="#">نحوه ارسال</a></li>
+                                        <li><a href="#">حریم خصوصی </a></li>
+                                        <li><a href="#">قوانین و مقررات</a></li>
+                                        <li><a href="#">کارت های هدیه</a></li>
+                                        <li><a href="#">نمایندگی ها</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-4 col-item-mg">
+                                <div class="footer-title">
+                                    <h5>خدمات مشتری</h5>
+                                </div>
+                                <div class="footer-content">
+                                    <ul class="footer-list">
+                                        <li><a href="#">تماس با ما</a></li>
+                                        <li><a href="#">بازگشت ها</a></li>
+                                        <li><a href="#">نقشه سایت</a></li>
+                                        <li><a href="#"> سابقه خرید</a></li>
+                                        <li><a href="#">علاقه‌مندی‌ها</a></li>
+                                        <li><a href="#">  خبرنامه</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 col-md-4 col-item-mg">
+                                <div class="footer-title">
+                                    <h5>متفرقه</h5>
+                                </div>
+                                <div class="footer-content">
+                                    <ul class="footer-list">
+                                        <li><a href="#">برند ها</a></li>
+                                        <li><a href="#">کارت های هدیه</a></li>
+                                        <li><a href="#">نمایندگی ها </a></li>
+                                        <li><a href="#">محصولات ویژه</a></li>
+                                        <li><a href="#">حساب کاربری</a></li>
+                                        <li><a href="#">سابقه خرید</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                <!-- footer-top end -->
+                
+                <!-- footer-bottom start -->
+                @* <div class="footer-bottom">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-7">
+                                <div class="footer-copyright">
+                                    <p>ارائه شده در وب سایت <a href="https://www.rtl-theme.com">راست چین</a></p>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-5">
+                                <div class="footer-payment">
+                                    <a href="#"><img src="~/Layout/img/icon/payment.png" alt=""></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> *@
+            
+               
+            <div class="about-corporate-area bg-black">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-4 col-md-4 col-0-sub">
+                            <!-- single-corporate start -->
+                            <div class="single-corporate">
+                                <div class="corporate-icon">
+                                    <i class="ion-ios-timer-outline"></i>
+                                </div>
+                                <div class="corporate-text-des">
+                                    <h3>شنبه - پنجشنبه / 8 صبح - 6 عصر</h3>
+                                    <p>ساعات کاری</p>
+                                </div>
+                            </div>
+                            <!-- single-corporate end -->
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-0-sub">
+                            <!-- single-corporate start -->
+                            <div class="single-corporate">
+                                <div class="corporate-icon">
+                                    <i class="ion-ios-telephone"></i>
+                                </div>
+                                <div class="corporate-text-des">
+                                    <h3><span class="ltr_text">+88 12 345 6789</span></h3>
+                                    <p>پشتیبانی رایگان!</p>
+                                </div>
+                            </div>
+                            <!-- single-corporate end -->
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-0-sub">
+                            <!-- single-corporate start -->
+                            <div class="single-corporate">
+                                <div class="corporate-icon">
+                                    <i class="ion-email"></i>
+                                </div>
+                                <div class="corporate-text-des">
+                                    <h3>Support@gmail.com</h3>
+                                    <p>پشتیبانی سفارشات!</p>
+                                </div>
+                            </div>
+                            <!-- single-corporate end -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <!-- footer-bottom end -->
+            </footer>
+            
+            
+            <!-- Modal -->
+            <div class="modal fade modal-wrapper" id="exampleModalCenter">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">×</span>
+                            </button>
+                            <div class="modal-inner-area row">
+                                <div class="col-lg-6 col-md-6 col-sm-12">
+                                    <div class="single-product-tab">
+                                        <div class="zoomWrapper">
+                                            <div id="img-1" class="zoomWrapper single-zoom">
+                                                <a href="#">
+                                                    <img id="zoom1" src="~/Layout/img/product/1.jpg" data-zoom-image="~/Layout/img/product/1.jpg" alt="big-1">
+                                                </a>
+                                            </div>
+                                            <div class="single-zoom-thumb">
+                                                <ul class="s-tab-zoom single-product-active owl-carousel" id="gallery_01">
+                                                    <li>
+                                                        <a href="#" class="elevatezoom-gallery active" data-update="" data-image="~/Layout/img/product/1.jpg" data-zoom-image="~/Layout/img/product/1.jpg"><img src="~/Layout/img/product/1.jpg" alt="zo-th-1"></a>
+                                                    </li>
+                                                    <li class="">
+                                                        <a href="#" class="elevatezoom-gallery" data-image="~/Layout/img/product/2.jpg" data-zoom-image="~/Layout/img/product/2.jpg"><img src="~/Layout/img/product/2.jpg" alt="zo-th-2"></a>
+                                                    </li>
+                                                    <li class="">
+                                                        <a href="#" class="elevatezoom-gallery" data-image="~/Layout/img/product/3.jpg" data-zoom-image="~/Layout/img/product/3.jpg"><img src="~/Layout/img/product/3.jpg" alt="ex-big-3"></a>
+                                                    </li>
+                                                    <li class="">
+                                                        <a href="#" class="elevatezoom-gallery" data-image="~/Layout/img/product/4.jpg" data-zoom-image="~/Layout/img/product/4.jpg"><img src="~/Layout/img/product/4.jpg" alt="zo-th-4"></a>
+                                                    </li>
+                                                    <li class="">
+                                                        <a href="#" class="elevatezoom-gallery" data-image="~/Layout/img/product/5.jpg" data-zoom-image="~/Layout/img/product/5.jpg"><img src="~/Layout/img/product/5.jpg" alt="zo-th-5"></a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div> 
+
+                                </div>
+
+                                <div class="col-lg-6 col-md-6 col-sm-12">
+                                    <!-- product-thumbnail-content start -->
+                                    <div class="quick-view-content">
+                                        <div class="product-info">
+                                            <h2>لورم ایپسوم متن ساختگی</h2>
+                                            <div class="rating-box">
+                                                <ul class="rating d-flex">
+                                                    <li><i class="ion-ios-star"></i></li>
+                                                    <li><i class="ion-ios-star"></i></li>
+                                                    <li><i class="ion-ios-star"></i></li>
+                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                    <li><i class="ion-android-star-outline"></i></li>
+                                                </ul>
+                                            </div>
+                                            <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم</p>
+                                            
+                                            <div class="price-box">
+                                               <span class="new-price">25,000 تومان</span>
+                                               <span class="old-price">30,000 تومان</span>
+                                           </div>
+                                           
+                                           <ul class="list-unstyled">
+                                                <li>برند: <a href="#">سامسونگ</a></li>
+                                                <li>کد محصول: 254</li>
+                                                <li>امتیاز: 4.5</li>
+                                                <li>وضعیت: موجود</li>
+                                            </ul>
+                                           
+                                           <div class="quick-add-to-cart">
+                                                <form class="modal-cart">
+                                                    <div class="quantity">
+                                                        <label>تعداد</label>
+                                                        <div class="cart-plus-minus">
+                                                            <input type="number" value="1" min="0" step="1" class="input-box">
+                                                        </div>
+                                                    </div>
+                                                    <button class="add-to-cart" type="submit">افزودن به سبد</button>
+                                                    <ul class="wishlist-compare-btn">
+                                                        <li><a class="wishlist" href="#"><i class="ion-heart"></i> افزودن به علاقه‌مندی‌ها</a></li>
+                                                        <li><a class="compare" href="#"><i class="ion-arrow-swap"></i> مقایسه</a></li>
+                                                    </ul>
+                                                </form>
+                                           </div>
+                                        </div>
+                                    </div>
+                                    <!-- product-thumbnail-content end -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>   
+            
+        </div>
+    
+    /* تنظیم استایل پس‌زمینه لودینگ */
+      <style>
+        /* تنظیمات لودینگ */
+        #loading-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #loading-logo {
+            width: 100px;
+            height: auto;
+            animation: spin 2s linear infinite;
+        }
+
+        <!-- بخش لودینگ -->
+       
+    </style>
+    <div id="loading-container">
+        <img id="loading-logo" src="~/Layout/img/logo/logo-4.png" alt="Loading...">
+    </div>
+
+    /* تعریف انیمیشن چرخش */
+
+        
+        <!-- جاوااسکریپت: حذف لودینگ با تأخیر -->
+        <script >
+        window.onload = function () {
+            setTimeout(function () {
+                    document.getElementById('loading-container').style.display = 'none';
+                }, 2000);
+            // زمان تأخیر به میلی‌ثانیه (3000 میلی‌ثانیه = 3 ثانیه)
+        }
+
+        ;
+        </script >
+
+		<!-- jquery -->		
+        <script src="~/Layout/js/vendor/jquery-1.12.4.min.js"></script>
+		<!-- all plugins ~/Layout/js hear -->		
+        <script src="~/Layout/js/popper.min.js"></script>	
+        <script src="~/Layout/js/bootstrap.min.js"></script>	
+        <script src="~/Layout/js/owl.carousel.min.js"></script>
+        <script src="~/Layout/js/jquery.mainmenu.js"></script>	
+        <script src="~/Layout/js/ajax-email.js"></script>
+        <script src="~/Layout/js/plugins.js"></script>
+		<!-- main ~/Layout/js -->		
+        <script src="~/Layout/js/main.js"></script>
+    </body>
+</html>

@@ -1,0 +1,25 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model ForgotPasswordViewModel
+
+@using (Html.BeginForm())
+{
+    <form asp-action="ForgotPassword" asp-controller="Account">
+                <p class="coupon-input form-row-first">
+                    <label>نام کاربری یا ایمیل <span class="required">*</span></label>
+            <input size="24p" asp-for="Email" type="text" name="Email" >
+                </p>
+                
+
+    <input type="submit" value="دریافت لینک یا رمز عبور جدید" />
+    </form>
+        }
+    
+
+@if (ViewBag.Message != null)
+{
+    <div>@ViewBag.Message</div>
+}
